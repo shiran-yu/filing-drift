@@ -7,7 +7,7 @@ SubQ Savant 1.4 request, and mechanically verify every cited quote against the
 raw SEC filing text. A controlled 64K BM25 + TF-IDF RAG baseline runs on the
 exact same corpus, model, prompt, and verifier.
 
-> **Interactive offline demo:** Open [`docs/index.html`](docs/index.html) directly in any browser — no server, no CDN, no API key required.
+> **Live interactive dashboard:** [https://shiran-yu.github.io/filing-drift/](https://shiran-yu.github.io/filing-drift/) · Offline copy: [`docs/index.html`](docs/index.html) (zero server, zero CDN, zero API key).
 
 ```text
 fetch (SEC EDGAR) → pack (14 filings, 1.36M tok) → audit (1 Savant request) → verify (verbatim + sec.gov URLs) → render (HTML matrix)
