@@ -1,0 +1,10 @@
+{
+  "ticker": "BA",
+  "company": "The Boeing Company",
+  "cik": "0000012927",
+  "source": "https://data.sec.gov/submissions/CIK0000012927.json",
+  "license": "Public Domain (U.S. SEC EDGAR filings, 17 U.S.C. 105)",
+  "fetch_cmd": "filing-drift fetch --ticker BA --years 7 --cache-dir data/edgar --out runs/ba/manifest.json --target-tokens 2500000",
+  "pack_cmd": "filing-drift pack --manifest runs/ba/manifest.json --target-tokens 2500000 --out-dir runs/ba",
+  "replay_audit_cmd": "filing-drift audit --manifest runs/ba/manifest.json --out-dir runs/ba/audit --backend replay --replay examples/boeing-ba/savant_response.json"
+}

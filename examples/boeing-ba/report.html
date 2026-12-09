@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Boeing Company — Multi-Year Disclosure Drift</title>
+<style>
+:root {
+  --bg: #080d18;
+  --bg-2: #0c1424;
+  --panel: #101a2e;
+  --panel-2: #14213a;
+  --line: #223352;
+  --line-soft: #1a2944;
+  --text: #e8eef8;
+  --muted: #8ea2bf;
+  --muted-2: #6b7f9d;
+  --blue: #60a5fa;
+  --blue-bg: rgba(96, 165, 250, 0.14);
+  --amber: #fbbf24;
+  --amber-bg: rgba(251, 191, 36, 0.14);
+  --rose: #fb7185;
+  --rose-bg: rgba(251, 113, 133, 0.14);
+  --purple: #c084fc;
+  --purple-bg: rgba(192, 132, 252, 0.14);
+  --green: #34d399;
+  --green-bg: rgba(52, 211, 153, 0.14);
+  --teal: #2dd4bf;
+  --teal-bg: rgba(45, 212, 191, 0.14);
+  --slate: #94a3b8;
+  --slate-bg: rgba(148, 163, 184, 0.13);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(1100px 600px at 8% -10%, rgba(56, 189, 248, 0.12), transparent 60%),
+    radial-gradient(900px 550px at 100% 0%, rgba(168, 85, 247, 0.10), transparent 55%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 45%, #070b13 100%);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; }
+.wrap { width: min(1480px, 96vw); margin: 0 auto; }
+.hero { padding: 52px 0 22px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--teal); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+.eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--teal); display: inline-block; }
+h1 { margin: 12px 0 8px; font-size: clamp(32px, 4.4vw, 62px); line-height: 1.04; letter-spacing: -0.03em; }
+h1 .ticker { color: var(--teal); font-weight: 500; font-size: 0.52em; letter-spacing: 0.02em; vertical-align: middle; }
+.dek { max-width: 930px; color: var(--muted); font-size: 17px; margin: 0; }
+.kpis {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px; margin: 26px 0 8px;
+}
+.kpi {
+  background: linear-gradient(160deg, rgba(20, 33, 58, 0.95), rgba(16, 26, 46, 0.95));
+  border: 1px solid var(--line-soft); border-radius: 14px; padding: 15px 16px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+}
+.kpi-label { color: var(--muted-2); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; min-height: 28px; }
+.kpi-value { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-top: 5px; }
+.kpi-sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.kpi-ok .kpi-value { color: var(--green); }
+.kpi-warn .kpi-value { color: var(--amber); }
+.panel {
+  background: linear-gradient(180deg, rgba(16, 26, 46, 0.92), rgba(12, 20, 36, 0.92));
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+  margin: 18px 0; box-shadow: var(--shadow);
+}
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin-bottom: 14px; }
+.panel h2 { margin: 0; font-size: 21px; letter-spacing: -0.01em; }
+.panel h3 { margin: 0 0 8px; font-size: 15px; }
+.panel-kicker { color: var(--muted-2); font-size: 12px; }
+.filters {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  padding: 12px; border: 1px solid var(--line-soft); border-radius: 12px;
+  background: rgba(8, 13, 24, 0.45); margin-bottom: 14px;
+}
+.filters label { color: var(--muted); font-size: 12px; display: inline-flex; align-items: center; gap: 7px; }
+.filters select, .filters input[type="checkbox"] {
+  accent-color: var(--teal); background: var(--panel-2); color: var(--text);
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 12px;
+}
+.filters input[type="checkbox"] { width: 15px; height: 15px; padding: 0; }
+.filter-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.btn {
+  border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+  border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 12px; cursor: pointer;
+}
+.btn:hover { border-color: var(--teal); color: var(--teal); }
+.count { color: var(--muted-2); font-size: 12px; }
+.table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line-soft); }
+table { border-collapse: separate; border-spacing: 0; width: 100%; }
+.matrix { min-width: 1050px; }
+.matrix th, .matrix td { padding: 10px 9px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+.matrix thead th {
+  position: sticky; top: 0; z-index: 2; background: #0e1729; color: var(--muted-2);
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; text-align: center;
+}
+.matrix thead th.finding-col { text-align: left; min-width: 280px; max-width: 340px; }
+.matrix tbody tr.finding-row { cursor: pointer; transition: background 0.15s ease; }
+.matrix tbody tr.finding-row:hover { background: rgba(96, 165, 250, 0.055); }
+.matrix tbody tr.finding-row:focus-within { background: rgba(45, 212, 191, 0.06); }
+.finding-cell { display: flex; gap: 9px; align-items: flex-start; min-width: 280px; max-width: 340px; }
+.finding-main { min-width: 0; }
+.finding-line { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.finding-id { color: var(--teal); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+.finding-title { font-weight: 650; font-size: 14px; }
+.finding-meta { color: var(--muted-2); font-size: 11px; margin-top: 3px; }
+.cat-dot { display: inline-block; width: 7px; height: 7px; border-radius: 999px; margin-right: 5px; background: var(--slate); }
+.cat-target_revision { background: var(--amber); }
+.cat-risk_language_change { background: var(--blue); }
+.cat-metric_definition_change { background: var(--teal); }
+.cat-filing_proxy_comparison { background: var(--purple); }
+.row-toggle {
+  border: 1px solid transparent; background: transparent; color: var(--muted-2);
+  font-size: 20px; line-height: 1; cursor: pointer; padding: 1px 5px; border-radius: 6px;
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+.finding-row.open .row-toggle { transform: rotate(90deg); color: var(--teal); }
+.row-toggle:hover { color: var(--teal); background: rgba(45, 212, 191, 0.08); }
+.matrix-cell { text-align: center; min-width: 80px; }
+.matrix-empty { text-align: center; color: #334155; }
+.pill-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; margin: 2px; cursor: pointer; }
+.pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; padding: 3px 7px; font-size: 10.5px; font-weight: 650;
+  letter-spacing: 0.01em; white-space: nowrap; border: 1px solid transparent;
+}
+.pill-with-form { padding-right: 7px; }
+.pill-form { color: var(--muted-2); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; }
+.pill-blue { color: #bfdbfe; background: var(--blue-bg); border-color: rgba(96,165,250,0.32); }
+.pill-amber { color: #fde68a; background: var(--amber-bg); border-color: rgba(251,191,36,0.32); }
+.pill-rose { color: #fecdd3; background: var(--rose-bg); border-color: rgba(251,113,133,0.32); }
+.pill-purple { color: #e9d5ff; background: var(--purple-bg); border-color: rgba(192,132,252,0.32); }
+.pill-green { color: #bbf7d0; background: var(--green-bg); border-color: rgba(52,211,153,0.32); }
+.pill-teal { color: #99f6e4; background: var(--teal-bg); border-color: rgba(45,212,191,0.32); }
+.pill-slate { color: #cbd5e1; background: var(--slate-bg); border-color: rgba(148,163,184,0.26); }
+.mini-badge { display: inline-block; margin-left: 7px; padding: 1px 6px; border-radius: 999px; font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; }
+.mini-ok { color: var(--green); background: var(--green-bg); }
+.mini-warn { color: var(--amber); background: var(--amber-bg); }
+.detail-row > td { padding: 0; background: rgba(6, 10, 18, 0.55); }
+.detail-shell { padding: 18px 18px 22px; border-left: 3px solid rgba(45, 212, 191, 0.55); }
+.detail-head { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; }
+.detail-eyebrow { color: var(--teal); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.detail-head h3 { margin: 4px 0 2px; font-size: 19px; }
+.detail-topic { color: var(--muted); font-size: 12px; }
+.detail-stats { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; color: var(--muted-2); font-size: 11px; }
+.detail-stats span { border: 1px solid var(--line-soft); border-radius: 999px; padding: 3px 8px; }
+.detail-explanation { margin: 12px 0 4px; max-width: 1100px; }
+.detail-summary { margin: 0 0 4px; color: var(--muted); max-width: 1100px; }
+.diff-note { color: var(--muted-2); font-size: 12px; margin: 10px 0 2px; }
+.diff-ins { color: #86efac; background: rgba(52, 211, 153, 0.12); border-radius: 4px; padding: 0 3px; text-decoration: none; }
+.diff-del { color: #fda4af; background: rgba(251, 113, 133, 0.10); border-radius: 4px; padding: 0 3px; }
+.quote-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px; margin-top: 12px;
+}
+.quote-card {
+  background: linear-gradient(180deg, rgba(20, 33, 58, 0.86), rgba(13, 22, 39, 0.9));
+  border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0;
+}
+.quote-missing { border-color: rgba(251, 113, 133, 0.45); }
+.quote-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.quote-filing { font-weight: 700; font-size: 13px; letter-spacing: 0.01em; }
+.quote-meta { color: var(--muted-2); font-size: 10.5px; margin-top: 3px; line-height: 1.5; }
+.meta-form { color: var(--teal); }
+.quote-text {
+  margin: 12px 0 10px; padding: 11px 12px; border-left: 3px solid rgba(96, 165, 250, 0.55);
+  background: rgba(8, 13, 24, 0.42); border-radius: 0 8px 8px 0; font-size: 13px; color: #dbe7f7;
+}
+.quote-foot { display: flex; flex-wrap: wrap; gap: 7px 10px; align-items: center; color: var(--muted-2); font-size: 10.5px; }
+.badge { border-radius: 999px; padding: 2px 7px; font-size: 9px; font-weight: 750; letter-spacing: 0.05em; }
+.badge-exact { color: var(--green); background: var(--green-bg); border: 1px solid rgba(52,211,153,0.32); }
+.badge-normalized { color: var(--blue); background: var(--blue-bg); border: 1px solid rgba(96,165,250,0.32); }
+.badge-anchor { color: var(--amber); background: var(--amber-bg); border: 1px solid rgba(251,191,36,0.32); }
+.badge-missing { color: var(--rose); background: var(--rose-bg); border: 1px solid rgba(251,113,133,0.32); }
+.accession { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.sec-link { margin-left: auto; font-weight: 650; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.context { margin: 8px 0 10px; color: var(--muted-2); font-size: 11px; }
+.context summary { cursor: pointer; color: var(--muted); }
+.context code { display: block; margin-top: 7px; padding: 9px; background: rgba(8,13,24,0.55); border-radius: 8px; white-space: pre-wrap; word-break: break-word; }
+.recall-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; padding: 16px; border: 1px solid var(--line-soft); border-radius: 12px; background: rgba(8,13,24,0.38); margin-bottom: 14px; }
+.recall-label { color: var(--muted-2); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+.recall-value { font-size: 34px; font-weight: 750; letter-spacing: -0.03em; color: var(--teal); }
+.recall-bar { height: 12px; border-radius: 999px; background: #17233c; overflow: hidden; border: 1px solid var(--line-soft); }
+.recall-bar span { display: block; height: 100%; background: linear-gradient(90deg, #2dd4bf, #60a5fa); border-radius: inherit; }
+.recall-meta { grid-column: 1 / -1; color: var(--muted-2); font-size: 12px; }
+.comparison-table th, .comparison-table td { padding: 10px 12px; border-bottom: 1px solid var(--line-soft); text-align: left; font-size: 13px; }
+.comparison-table thead th { color: var(--muted-2); font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; }
+.comparison-table tbody th { color: var(--muted); font-weight: 500; }
+.comparison-table td:last-child { color: #d8e3f5; }
+.method-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.method-grid p { margin: 0; color: var(--muted); font-size: 13px; }
+footer {
+  color: var(--muted-2); font-size: 12px; padding: 24px 0 46px; border-top: 1px solid var(--line-soft); margin-top: 24px;
+}
+footer strong { color: var(--muted); }
+@media (max-width: 1180px) {
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .method-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recall-hero { grid-template-columns: 1fr; }
+  .panel { padding: 16px; }
+  .detail-head { flex-direction: column; }
+}
+@media print {
+  body { background: #fff; color: #111; }
+  .panel, .kpi, .quote-card { box-shadow: none; }
+  .filters, .row-toggle { display: none; }
+  .detail-row { display: table-row !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">SEC EDGAR multi-year disclosure audit</div>
+    <h1>The Boeing Company <span class="ticker">BA</span></h1>
+    <p class="dek">14 filings · 1,366,587 tokens in one
+    SubQ Savant request · every cited quote mechanically checked against the raw
+    cleaned SEC text.</p>
+    <div class="kpis"><div class="kpi">
+  <div class="kpi-label">Company &amp; years covered</div>
+  <div class="kpi-value">The Boeing Company</div>
+  <div class="kpi-sub">BA · FY2019–FY2025</div>
+</div>
+<div class="kpi">
+  <div class="kpi-label">SEC filings &amp; tokens in 1 request</div>
+  <div class="kpi-value">14 filings</div>
+  <div class="kpi-sub">1,366,587 tokens · one long-context request</div>
+</div>
+<div class="kpi kpi-warn">
+  <div class="kpi-label">Verified changes</div>
+  <div class="kpi-value">7 / 10</div>
+  <div class="kpi-sub">13.6% hallucinated quotes</div>
+</div>
+<div class="kpi">
+  <div class="kpi-label">Max year span</div>
+  <div class="kpi-value">5 years</div>
+  <div class="kpi-sub">earliest to latest verified quote</div>
+</div>
+<div class="kpi">
+  <div class="kpi-label">Cross-form links</div>
+  <div class="kpi-value">0 findings</div>
+  <div class="kpi-sub">10-K ↔ DEF 14A</div>
+</div>
+<div class="kpi">
+  <div class="kpi-label">Savant vs 64K RAG recall</div>
+  <div class="kpi-value">100% / 14%</div>
+  <div class="kpi-sub">verified-finding recall</div>
+</div>
+</div>
+  </header>
+
+  <section class="panel" id="matrix-panel">
+    <div class="panel-head">
+      <h2>2019 → 2025 Disclosure Drift Matrix</h2>
+      <span class="panel-kicker">rows are verified findings · columns are fiscal years</span>
+    </div>
+    <div class="filters" role="group" aria-label="Finding filters">
+      <label>Category
+        <select id="filter-category" aria-label="Filter by category">
+          <option value="all">All categories</option>
+          <option value="filing_proxy_comparison">10-K / proxy comparison</option><option value="metric_definition_change">Metric definition</option><option value="risk_language_change">Risk language</option><option value="target_revision">Target revision</option>
+        </select>
+      </label>
+      <label>Severity
+        <select id="filter-severity" aria-label="Filter by severity">
+          <option value="all">All severities</option>
+          <option value="high">High</option><option value="low">Low</option><option value="medium">Medium</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="filter-cross-form"> 10-K ↔ DEF 14A only</label>
+      <label><input type="checkbox" id="filter-verified" checked> Verified only</label>
+      <div class="filter-actions">
+        <span class="count" id="filter-count">10 findings</span>
+        <button class="btn" type="button" id="expand-all">Expand all</button>
+        <button class="btn" type="button" id="collapse-all">Collapse all</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="matrix" id="drift-matrix">
+        <thead>
+          <tr>
+            <th class="finding-col">Verified finding</th>
+            <th class="year-head">FY2019</th><th class="year-head">FY2020</th><th class="year-head">FY2021</th><th class="year-head">FY2022</th><th class="year-head">FY2023</th><th class="year-head">FY2024</th><th class="year-head">FY2025</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="finding-row" id="row-0" data-detail="detail-0"
+    data-category="target_revision" data-severity="high"
+    data-cross-form="0"
+    data-verified="1">
+  <td class="finding-cell">
+    <button class="row-toggle" type="button" aria-expanded="false"
+            data-toggle="detail-0" aria-controls="detail-0">
+      <span class="chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="finding-main">
+      <div class="finding-line">
+        <span class="finding-id">F01</span>
+        <span class="finding-title">737 production rate targets changed</span>
+      </div>
+      <div class="finding-meta">
+        <span class="cat-dot cat-target_revision"></span>
+        Target revision · High · 3 filings ·
+        3y span
+        <span class="mini-badge mini-ok">verified</span>
+      </div>
+    </div>
+  </td>
+  <td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-0"><span class="pill pill-amber pill-with-form" title="We increased the production rate to 31 per month in 2022">Revised target</span><span class="pill-form">10-K</span></span></td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-0"><span class="pill pill-amber pill-with-form" title="We are currently producing at a rate of 38 per month.">Revised target</span><span class="pill-form">10-K</span></span></td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-0"><span class="pill pill-amber pill-with-form" title="increasing the 737 production rate to 47 per month in 2026">Revised target</span><span class="pill-form">10-K</span></span></td>
+</tr>
+<tr class="finding-row" id="row-1" data-detail="detail-1"
+    data-category="target_revision" data-severity="high"
+    data-cross-form="0"
+    data-verified="0">
+  <td class="finding-cell">
+    <button class="row-toggle" type="button" aria-expanded="false"
+            data-toggle="detail-1" aria-controls="detail-1">
+      <span class="chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="finding-main">
+      <div class="finding-line">
+        <span class="finding-id">F02</span>
+        <span class="finding-title">777X first delivery date moved</span>
+      </div>
+      <div class="finding-meta">
+        <span class="cat-dot cat-target_revision"></span>
+        Target revision · High · 2 filings ·
+        1y span
+        <span class="mini-badge mini-warn">unverified</span>
+      </div>
+    </div>
+  </td>
+  <td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-1"><span class="pill pill-amber pill-with-form" title="revised the estimated first delivery date of the 777X-9, previously expected in late 2023, and now expect it will occur in 2025">Revised target</span><span class="pill-form">10-K</span></span></td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-1"><span class="pill pill-amber pill-with-form" title="the anticipated first delivery of the 777-9 was delayed to 2026">Revised target</span><span class="pill-form">10-K</span></span></td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-1"><span class="pill pill-amber pill-with-form" title="We continue to expect first delivery of the 777-9 to occur in 2027.">Revised target</span><span class="pill-form">10-K</span></span></td>
+</tr>
+<tr class="finding-row" id="row-2" data-detail="detail-2"
+    data-category="target_revision" data-severity="medium"
+    data-cross-form="0"
+    data-verified="1">
+  <td class="finding-cell">
+    <button class="row-toggle" type="button" aria-expanded="false"
+            data-toggle="detail-2" aria-controls="detail-2">
+      <span class="chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="finding-main">
+      <div class="finding-line">
+        <span class="finding-id">F03</span>
+        <span class="finding-title">787 production rate plan reversed</span>
+      </div>
+      <div class="finding-meta">
+        <span class="cat-dot cat-target_revision"></span>
+        Target revision · Medium · 2 filings ·
+        5y span
+        <span class="mini-badge mini-ok">verified</span>
+      </div>
+    </div>
+  </td>
+  <td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-2"><span class="pill pill-amber pill-with-form" title="we now plan to reduce to 5 per month in 2021">Revised target</span><span class="pill-form">10-K</span></span></td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-2"><span class="pill pill-amber pill-with-form" title="we increased the production rate from five to seven per month">Revised target</span><span class="pill-form">10-K</span></span></td>
+</tr>
+<tr class="finding-row" id="row-3" data-detail="detail-3"
+    data-category="metric_definition_change" data-severity="medium"
+    data-cross-form="0"
+    data-verified="1">
+  <td class="finding-cell">
+    <button class="row-toggle" type="button" aria-expanded="false"
+            data-toggle="detail-3" aria-controls="detail-3">
+      <span class="chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="finding-main">
+      <div class="finding-line">
+        <span class="finding-id">F04</span>
+        <span class="finding-title">737 accounting quantity reduced then raised</span>
+      </div>
+      <div class="finding-meta">
+        <span class="cat-dot cat-metric_definition_change"></span>
+        Metric definition · Medium · 2 filings ·
+        5y span
+        <span class="mini-badge mini-ok">verified</span>
+      </div>
+    </div>
+  </td>
+  <td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-3"><span class="pill pill-amber pill-with-form" title="We reduced the program accounting quantity from 10,400 at December 31, 2019 to 10,000 at March 31, 2020.">Revised</span><span class="pill-form">10-K</span></span></td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-3"><span class="pill pill-amber pill-with-form" title="We increased the accounting quantity by 800 units during the year ended December 31, 2025">Revised</span><span class="pill-form">10-K</span></span></td>
+</tr>
+<tr class="finding-row" id="row-4" data-detail="detail-4"
+    data-category="risk_language_change" data-severity="medium"
+    data-cross-form="0"
+    data-verified="1">
+  <td class="finding-cell">
+    <button class="row-toggle" type="button" aria-expanded="false"
+            data-toggle="detail-4" aria-controls="detail-4">
+      <span class="chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="finding-main">
+      <div class="finding-line">
+        <span class="finding-id">F05</span>
+        <span class="finding-title">Dedicated COVID-19 risk section removed</span>
+      </div>
+      <div class="finding-meta">
+        <span class="cat-dot cat-risk_language_change"></span>
+        Risk language · Medium · 2 filings ·
+        3y span
+        <span class="mini-badge mini-ok">verified</span>
+      </div>
+    </div>
+  </td>
+  <td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-4"><span class="pill pill-blue pill-with-form" title="We face significant risks related to the spread of the COVID-19 virus">First appears</span><span class="pill-form">10-K</span></span></td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-4"><span class="pill pill-rose pill-with-form" title="Risks Related to Our Business and Operations">Removed</span><span class="pill-form">10-K</span></span></td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td>
+</tr>
+<tr class="finding-row" id="row-5" data-detail="detail-5"
+    data-category="risk_language_change" data-severity="medium"
+    data-cross-form="0"
+    data-verified="1">
+  <td class="finding-cell">
+    <button class="row-toggle" type="button" aria-expanded="false"
+            data-toggle="detail-5" aria-controls="detail-5">
+      <span class="chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="finding-main">
+      <div class="finding-line">
+        <span class="finding-id">F06</span>
+        <span class="finding-title">Spirit acquisition risk reworded after closing</span>
+      </div>
+      <div class="finding-meta">
+        <span class="cat-dot cat-risk_language_change"></span>
+        Risk language · Medium · 2 filings ·
+        1y span
+        <span class="mini-badge mini-ok">verified</span>
+      </div>
+    </div>
+  </td>
+  <td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-5"><span class="pill pill-blue pill-with-form" title="Our pending acquisition of Spirit AeroSystems Holdings, Inc. (Spirit) subjects us to various risks and uncertainties">First appears</span><span class="pill-form">10-K</span></span></td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-5"><span class="pill pill-amber pill-with-form" title="The Spirit Acquisition closed in December 2025">Reworded</span><span class="pill-form">10-K</span></span></td>
+</tr>
+<tr class="finding-row" id="row-6" data-detail="detail-6"
+    data-category="risk_language_change" data-severity="medium"
+    data-cross-form="0"
+    data-verified="1">
+  <td class="finding-cell">
+    <button class="row-toggle" type="button" aria-expanded="false"
+            data-toggle="detail-6" aria-controls="detail-6">
+      <span class="chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="finding-main">
+      <div class="finding-line">
+        <span class="finding-id">F07</span>
+        <span class="finding-title">Climate change risk factor added</span>
+      </div>
+      <div class="finding-meta">
+        <span class="cat-dot cat-risk_language_change"></span>
+        Risk language · Medium · 2 filings ·
+        3y span
+        <span class="mini-badge mini-ok">verified</span>
+      </div>
+    </div>
+  </td>
+  <td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-6"><span class="pill pill-blue pill-with-form" title="Our operations expose us to the risk of material environmental liabilities.">First appears</span><span class="pill-form">10-K</span></span></td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-6"><span class="pill pill-blue pill-with-form" title="We may be adversely affected by global climate change or by legal, regulatory or market responses to such change.">First appears</span><span class="pill-form">10-K</span></span></td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td>
+</tr>
+<tr class="finding-row" id="row-7" data-detail="detail-7"
+    data-category="metric_definition_change" data-severity="high"
+    data-cross-form="0"
+    data-verified="1">
+  <td class="finding-cell">
+    <button class="row-toggle" type="button" aria-expanded="false"
+            data-toggle="detail-7" aria-controls="detail-7">
+      <span class="chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="finding-main">
+      <div class="finding-line">
+        <span class="finding-id">F08</span>
+        <span class="finding-title">Reportable segment count reduced</span>
+      </div>
+      <div class="finding-meta">
+        <span class="cat-dot cat-metric_definition_change"></span>
+        Metric definition · High · 2 filings ·
+        1y span
+        <span class="mini-badge mini-ok">verified</span>
+      </div>
+    </div>
+  </td>
+  <td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-7"><span class="pill pill-blue pill-with-form" title="We operate in four reportable segments: BCA, BDS, BGS and BCC.">First appears</span><span class="pill-form">10-K</span></span></td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-7"><span class="pill pill-amber pill-with-form" title="we now operate in three reportable segments: Commercial Airplanes (BCA), Defense, Space &amp; Security (BDS), and Global Services (BGS).">Revised</span><span class="pill-form">10-K</span></span></td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td>
+</tr>
+<tr class="finding-row" id="row-8" data-detail="detail-8"
+    data-category="metric_definition_change" data-severity="medium"
+    data-cross-form="0"
+    data-verified="0">
+  <td class="finding-cell">
+    <button class="row-toggle" type="button" aria-expanded="false"
+            data-toggle="detail-8" aria-controls="detail-8">
+      <span class="chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="finding-main">
+      <div class="finding-line">
+        <span class="finding-id">F09</span>
+        <span class="finding-title">Individual performance multiplier cap lowered</span>
+      </div>
+      <div class="finding-meta">
+        <span class="cat-dot cat-metric_definition_change"></span>
+        Metric definition · Medium · 1 filings ·
+        0y span
+        <span class="mini-badge mini-warn">unverified</span>
+      </div>
+    </div>
+  </td>
+  <td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-8"><span class="pill pill-blue pill-with-form" title="Individual performance score range | 0% to 200%">First appears</span><span class="pill-form">PROXY</span></span></td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-8"><span class="pill pill-amber pill-with-form" title="lowered the upper limit on NEO individual performance scores from 200% to 120%">Revised</span><span class="pill-form">PROXY</span></span></td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td>
+</tr>
+<tr class="finding-row" id="row-9" data-detail="detail-9"
+    data-category="filing_proxy_comparison" data-severity="low"
+    data-cross-form="0"
+    data-verified="0">
+  <td class="finding-cell">
+    <button class="row-toggle" type="button" aria-expanded="false"
+            data-toggle="detail-9" aria-controls="detail-9">
+      <span class="chevron" aria-hidden="true">›</span>
+    </button>
+    <div class="finding-main">
+      <div class="finding-line">
+        <span class="finding-id">F10</span>
+        <span class="finding-title">Annual incentive score disclosed in proxy</span>
+      </div>
+      <div class="finding-meta">
+        <span class="cat-dot cat-filing_proxy_comparison"></span>
+        10-K / proxy comparison · Low · 1 filings ·
+        0y span
+        <span class="mini-badge mini-warn">unverified</span>
+      </div>
+    </div>
+  </td>
+  <td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-empty" aria-label="no evidence">·</td><td class="matrix-cell"><span class="pill-wrap" data-toggle="detail-9"><span class="pill pill-blue pill-with-form" title="Amounts reflect annual incentive compensation, which is based on company and individual performance">First appears</span><span class="pill-form">10-K</span></span><span class="pill-wrap" data-toggle="detail-9"><span class="pill pill-purple pill-with-form" title="The financial and operational performance described above resulted in a One Company Score of 131% for our 2025 annual incentive plan.">Proxy metric</span><span class="pill-form">PROXY</span></span></td>
+</tr>
+
+          <tr class="detail-row" id="detail-0" hidden>
+  <td colspan="8">
+    <div class="detail-shell">
+      <div class="detail-head">
+        <div>
+          <div class="detail-eyebrow">F01 · Target revision · High</div>
+          <h3>737 production rate targets changed</h3>
+          <div class="detail-topic">737 production rate</div>
+        </div>
+        <div class="detail-stats">
+          <span>3 filings</span>
+          <span>3y span</span>
+          <span>Single form</span>
+        </div>
+      </div>
+      <p class="detail-explanation">The 2022 10-K reports a 737 rate of 31 per month, the 2023 10-K reports 38 per month, and the 2025 10-K states a plan to reach 47 per month in 2026.</p>
+      <p class="detail-summary">The stated 737 production rate rose from 31 per month for 2022 to 38 per month for 2023, with a 2026 target of 47 per month stated in the 2025 10-K.</p>
+      <div class="diff-note">Earliest → latest wording: <span class="diff-ins">+4 added</span> <span class="diff-del">−4 removed</span> · 7 unchanged words</div>
+      <div class="quote-grid"><article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2023</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2022</span> · <span>Item 7 MD&amp;A - Commercial Airplanes</span> · <span>P0470</span></div>
+    </div>
+    <span class="pill pill-amber ">Revised target</span>
+  </header>
+  <blockquote class="quote-text">We increased the production rate to 31 per month in 2022</blockquote>
+  <details class="context"><summary>SEC context · char 110,467</summary><code>...rogram The accounting quantity for the 737 program increased by 400 units during 2022 due to the program&#x27;s normal progress of obtaining additional orders and delivering airplanes. We increased the production rate to 31 per month in 2022, and expect to implement further gradual production rate increases based on market demand and supply chain capacity. We expensed abnormal production costs of $188 million and $1,8...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0000012927-23-000007</span>
+    <span class="filed">filed 2023-01-27</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000001292723000007/ba-20221231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+<article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2024</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2023</span> · <span>Item 7 MD&amp;A - Commercial Airplanes</span> · <span>P0486</span></div>
+    </div>
+    <span class="pill pill-amber ">Revised target</span>
+  </header>
+  <blockquote class="quote-text">We <del class="diff-del">increased the production</del> <ins class="diff-ins">are currently producing at a</ins> rate <del class="diff-del">to 31</del> <ins class="diff-ins">of 38</ins> per <del class="diff-del">month in 2022</del> <ins class="diff-ins">month.</ins></blockquote>
+  <details class="context"><summary>SEC context · char 117,967</summary><code>...rogram The accounting quantity for the 737 program increased by 800 units during 2023 due to the program&#x27;s normal progress of obtaining additional orders and delivering airplanes. We are currently producing at a rate of 38 per month. On January 5, 2024, an Alaska Airlines 737-9 flight made an emergency landing after a mid-exit door plug detached in flight. Following the accident, the Federal Aviation Administr...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0000012927-24-000010</span>
+    <span class="filed">filed 2024-01-31</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000001292724000010/ba-20231231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+<article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2026</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2025</span> · <span>Item 1A Risk Factors</span> · <span>P0150</span></div>
+    </div>
+    <span class="pill pill-amber ">Revised target</span>
+  </header>
+  <blockquote class="quote-text"><del class="diff-del">We are currently producing at a</del> <ins class="diff-ins">increasing the 737 production</ins> rate <del class="diff-del">of 38</del> <ins class="diff-ins">to 47</ins> per <del class="diff-del">month.</del> <ins class="diff-ins">month in 2026</ins></blockquote>
+  <details class="context"><summary>SEC context · char 31,168</summary><code>...to increase production rates on several of our commercial aircraft programs, while continuing ongoing development and production of new or derivative aircraft. These plans include increasing the 737 production rate to 47 per month in 2026, as well as further production rate increases that will require a new production line. There is risk that planned production rate increases may be delayed or not occur at all if o...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0001628280-26-004357</span>
+    <span class="filed">filed 2026-01-30</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+</div>
+    </div>
+  </td>
+</tr>
+<tr class="detail-row" id="detail-1" hidden>
+  <td colspan="8">
+    <div class="detail-shell">
+      <div class="detail-head">
+        <div>
+          <div class="detail-eyebrow">F02 · Target revision · High</div>
+          <h3>777X first delivery date moved</h3>
+          <div class="detail-topic">777X entry into service</div>
+        </div>
+        <div class="detail-stats">
+          <span>2 filings</span>
+          <span>1y span</span>
+          <span>Single form</span>
+        </div>
+      </div>
+      <p class="detail-explanation">The 2021 10-K says the 777X-9 first delivery was expected in 2025, the 2024 10-K says it was delayed to 2026, and the 2025 10-K says 2027.</p>
+      <p class="detail-summary">The expected first 777X-9 delivery moved from 2025 in the 2021 10-K to 2026 in the 2024 10-K and to 2027 in the 2025 10-K.</p>
+      <div class="diff-note">Earliest → latest wording: <span class="diff-ins">+7 added</span> <span class="diff-del">−5 removed</span> · 6 unchanged words</div>
+      <div class="quote-grid"><article class="quote-card quote-missing">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2022</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2021</span> · <span>Item 7 MD&amp;A - 777 and 777X Programs</span> · <span>P0479</span></div>
+    </div>
+    <span class="pill pill-amber ">Revised target</span>
+  </header>
+  <blockquote class="quote-text">revised the estimated first delivery date of the 777X-9, previously expected in late 2023, and now expect it will occur in 2025</blockquote>
+  
+  <footer class="quote-foot">
+    <span class="badge badge-missing">NOT VERIFIED</span>
+    <span class="accession">accession 0000012927-22-000010</span>
+    <span class="filed">filed 2022-01-31</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000001292722000010/ba-20211231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+<article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2025</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2024</span> · <span>Item 7 MD&amp;A - 777 and 777X Programs</span> · <span>P0525</span></div>
+    </div>
+    <span class="pill pill-amber ">Revised target</span>
+  </header>
+  <blockquote class="quote-text">the anticipated first delivery of the 777-9 was delayed to 2026</blockquote>
+  <details class="context"><summary>SEC context · char 136,248</summary><code>...testing was paused starting in August and resumed in January. During the third quarter of 2024, based on flight test delays and our revised assessment of certification timelines, the anticipated first delivery of the 777-9 was delayed to 2026 and the 777-8 Freighter moved to 2028. First delivery of the 777-8 passenger aircraft is not expected to occur before 2030. In addition, we decided to slow the production rate ram...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0000012927-25-000015</span>
+    <span class="filed">filed 2025-02-03</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000001292725000015/ba-20241231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+<article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2026</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2025</span> · <span>Item 7 MD&amp;A - 777 and 777X Programs</span> · <span>P0531</span></div>
+    </div>
+    <span class="pill pill-amber ">Revised target</span>
+  </header>
+  <blockquote class="quote-text"><del class="diff-del">the anticipated</del> <ins class="diff-ins">We continue to expect</ins> first delivery of the 777-9 <del class="diff-del">was delayed</del> to <del class="diff-del">2026</del> <ins class="diff-ins">occur in 2027.</ins></blockquote>
+  <details class="context"><summary>SEC context · char 138,126</summary><code>...e identified a potential durability issue on the engine. We are continuing certification flight testing as we work with the supplier to determine root cause and corrective action. We continue to expect first delivery of the 777-9 to occur in 2027. We continue to anticipate first delivery of the 777-8 Freighter to occur approximately two years after the first delivery of the 777-9. First delivery of the 777-8 passenger aircr...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0001628280-26-004357</span>
+    <span class="filed">filed 2026-01-30</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+</div>
+    </div>
+  </td>
+</tr>
+<tr class="detail-row" id="detail-2" hidden>
+  <td colspan="8">
+    <div class="detail-shell">
+      <div class="detail-head">
+        <div>
+          <div class="detail-eyebrow">F03 · Target revision · Medium</div>
+          <h3>787 production rate plan reversed</h3>
+          <div class="detail-topic">787 production rate</div>
+        </div>
+        <div class="detail-stats">
+          <span>2 filings</span>
+          <span>5y span</span>
+          <span>Single form</span>
+        </div>
+      </div>
+      <p class="detail-explanation">The 2020 10-K states a plan to reduce the 787 rate to 5 per month in 2021, while the 2025 10-K reports that the rate rose from five to seven per month in 2025.</p>
+      <p class="detail-summary">A planned 787 reduction to 5 per month in 2021 is followed by a reported increase from five to seven per month in 2025.</p>
+      <div class="diff-note">Earliest → latest wording: <span class="diff-ins">+7 added</span> <span class="diff-del">−7 removed</span> · 4 unchanged words</div>
+      <div class="quote-grid"><article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2021</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2020</span> · <span>Item 7 MD&amp;A - 787 Program</span> · <span>P0536</span></div>
+    </div>
+    <span class="pill pill-amber ">Revised target</span>
+  </header>
+  <blockquote class="quote-text">we now plan to reduce to 5 per month in 2021</blockquote>
+  <details class="context"><summary>SEC context · char 137,502</summary><code>...f 14 per month and had planned to adjust the 787 production rate to 12 per month in late 2020 and to 10 per month in early 2021. Due to the impacts of COVID-19 on customer demand, we now plan to reduce to 5 per month in 2021. As a result of the planned production rate changes, we reduced the accounting quantity for the 787 program by 100 units during the first quarter of 2020. The 787 program has near...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0000012927-21-000011</span>
+    <span class="filed">filed 2021-02-01</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000001292721000011/ba-20201231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+<article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2026</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2025</span> · <span>Item 7 MD&amp;A - 787 Program</span> · <span>P0533</span></div>
+    </div>
+    <span class="pill pill-amber ">Revised target</span>
+  </header>
+  <blockquote class="quote-text">we <del class="diff-del">now plan</del> <ins class="diff-ins">increased the production rate from five</ins> to <del class="diff-del">reduce to 5</del> <ins class="diff-ins">seven</ins> per month <del class="diff-del">in 2021</del></blockquote>
+  <details class="context"><summary>SEC context · char 139,406</summary><code>...wed to below five per month while addressing performance challenges and supply chain constraints. In 2025, while continuing to monitor supply chain health and factory performance, we increased the production rate from five to seven per month. We began increasing the production rate to eight per month during the fourth quarter of 2025 and continue to work toward stabilizing production. In February 2025, we completed th...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0001628280-26-004357</span>
+    <span class="filed">filed 2026-01-30</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+</div>
+    </div>
+  </td>
+</tr>
+<tr class="detail-row" id="detail-3" hidden>
+  <td colspan="8">
+    <div class="detail-shell">
+      <div class="detail-head">
+        <div>
+          <div class="detail-eyebrow">F04 · Metric definition · Medium</div>
+          <h3>737 accounting quantity reduced then raised</h3>
+          <div class="detail-topic">737 program accounting quantity</div>
+        </div>
+        <div class="detail-stats">
+          <span>2 filings</span>
+          <span>5y span</span>
+          <span>Single form</span>
+        </div>
+      </div>
+      <p class="detail-explanation">The 2020 10-K reports a reduction in the 737 program accounting quantity from 10,400 to 10,000, while the 2025 10-K reports an increase of 800 units during 2025.</p>
+      <p class="detail-summary">The 737 accounting quantity was cut to 10,000 in 2020 and later increased by 800 units in 2025.</p>
+      <div class="diff-note">Earliest → latest wording: <span class="diff-ins">+9 added</span> <span class="diff-del">−12 removed</span> · 6 unchanged words</div>
+      <div class="quote-grid"><article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2021</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2020</span> · <span>Item 7 MD&amp;A - 737 Program</span> · <span>P0526</span></div>
+    </div>
+    <span class="pill pill-amber ">Revised</span>
+  </header>
+  <blockquote class="quote-text">We reduced the program accounting quantity from 10,400 at December 31, 2019 to 10,000 at March 31, 2020.</blockquote>
+  <details class="context"><summary>SEC context · char 132,187</summary><code>...eady completed aircraft that has not been sold and is being remarketed. ** See 777 and 777X Programs for discussion of the 777X accounting quantity. Program Highlights 737 Program We reduced the program accounting quantity from 10,400 at December 31, 2019 to 10,000 at March 31, 2020. This reflects a slower than previously planned production rate ramp-up caused by commercial airline industry uncertainty due to the impact of COVID-19. See further discussion of t...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0000012927-21-000011</span>
+    <span class="filed">filed 2021-02-01</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000001292721000011/ba-20201231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+<article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2026</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2025</span> · <span>Item 7 MD&amp;A - 737 Program</span> · <span>P0521</span></div>
+    </div>
+    <span class="pill pill-amber ">Revised</span>
+  </header>
+  <blockquote class="quote-text">We <del class="diff-del">reduced</del> <ins class="diff-ins">increased</ins> the <del class="diff-del">program</del> accounting quantity <del class="diff-del">from 10,400 at</del> <ins class="diff-ins">by 800 units during the year ended</ins> December 31, <del class="diff-del">2019 to 10,000 at March 31, 2020.</del> <ins class="diff-ins">2025</ins></blockquote>
+  <details class="context"><summary>SEC context · char 134,505</summary><code>...e from 42 to 47 in 2026 with the concurrence of the FAA. We are also planning for additional production rate increases beyond 47 per month as well as adding a 737 production line. We increased the accounting quantity by 800 units during the year ended December 31, 2025, due to the program&#x27;s normal progress of obtaining additional orders and delivering airplanes. In early 2026, we expect to deliver the last 737-8 aircraft produced prior to 2023....</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0001628280-26-004357</span>
+    <span class="filed">filed 2026-01-30</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+</div>
+    </div>
+  </td>
+</tr>
+<tr class="detail-row" id="detail-4" hidden>
+  <td colspan="8">
+    <div class="detail-shell">
+      <div class="detail-head">
+        <div>
+          <div class="detail-eyebrow">F05 · Risk language · Medium</div>
+          <h3>Dedicated COVID-19 risk section removed</h3>
+          <div class="detail-topic">COVID-19 risk factors</div>
+        </div>
+        <div class="detail-stats">
+          <span>2 filings</span>
+          <span>3y span</span>
+          <span>Single form</span>
+        </div>
+      </div>
+      <p class="detail-explanation">The 2020 10-K contains a section headed &#x27;Risks Related to COVID-19&#x27; with pandemic-specific risk language; later 10-Ks proceed under &#x27;Risks Related to Our Business and Operations&#x27; instead.</p>
+      <p class="detail-summary">The COVID-19-specific risk heading and related framing in the 2020 10-K are absent from the later 10-K section structure.</p>
+      <div class="diff-note">Earliest → latest wording: <span class="diff-ins">+6 added</span> <span class="diff-del">−11 removed</span> · 1 unchanged words</div>
+      <div class="quote-grid"><article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2021</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2020</span> · <span>Item 1A Risk Factors</span> · <span>P0137</span></div>
+    </div>
+    <span class="pill pill-blue ">First appears</span>
+  </header>
+  <blockquote class="quote-text">We face significant risks related to the spread of the COVID-19 virus</blockquote>
+  <details class="context"><summary>SEC context · char 25,907</summary><code>...cted future performance. We urge investors to consider carefully the risk factors described below in evaluating the information contained in this report. Risks Related to COVID-19 We face significant risks related to the spread of the COVID-19 virus and developments surrounding the global pandemic have had, and will continue to have, significant effects on our business, financial condition, results of operations, and cash flo...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0000012927-21-000011</span>
+    <span class="filed">filed 2021-02-01</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000001292721000011/ba-20201231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+<article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2024</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2023</span> · <span>Item 1A Risk Factors</span> · <span>P0134</span></div>
+    </div>
+    <span class="pill pill-rose ">Removed</span>
+  </header>
+  <blockquote class="quote-text"><del class="diff-del">We face significant risks related</del> <ins class="diff-ins">Risks Related</ins> to <del class="diff-del">the spread of the COVID-19 virus</del> <ins class="diff-ins">Our Business and Operations</ins></blockquote>
+  <details class="context"><summary>SEC context · char 25,498</summary><code>...lly from our past or projected future performance. We urge investors to consider carefully the risk factors described below in evaluating the information contained in this report. Risks Related to Our Business and Operations We depend heavily on commercial airlines, subjecting us to unique risks. Market conditions have a significant impact on demand for our commercial aircraft and related services. Th...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0000012927-24-000010</span>
+    <span class="filed">filed 2024-01-31</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000001292724000010/ba-20231231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+</div>
+    </div>
+  </td>
+</tr>
+<tr class="detail-row" id="detail-5" hidden>
+  <td colspan="8">
+    <div class="detail-shell">
+      <div class="detail-head">
+        <div>
+          <div class="detail-eyebrow">F06 · Risk language · Medium</div>
+          <h3>Spirit acquisition risk reworded after closing</h3>
+          <div class="detail-topic">Spirit AeroSystems acquisition</div>
+        </div>
+        <div class="detail-stats">
+          <span>2 filings</span>
+          <span>1y span</span>
+          <span>Single form</span>
+        </div>
+      </div>
+      <p class="detail-explanation">The 2024 10-K describes the Spirit acquisition as pending and subject to completion risk; the 2025 10-K states that the Spirit Acquisition closed in December 2025 and discusses integration risk.</p>
+      <p class="detail-summary">Spirit risk language moved from a pending-transaction description in the 2024 10-K to a closed-transaction and integration description in the 2025 10-K.</p>
+      <div class="diff-note">Earliest → latest wording: <span class="diff-ins">+6 added</span> <span class="diff-del">−15 removed</span> · 1 unchanged words</div>
+      <div class="quote-grid"><article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2025</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2024</span> · <span>Item 1A Risk Factors</span> · <span>P0190</span></div>
+    </div>
+    <span class="pill pill-blue ">First appears</span>
+  </header>
+  <blockquote class="quote-text">Our pending acquisition of Spirit AeroSystems Holdings, Inc. (Spirit) subjects us to various risks and uncertainties</blockquote>
+  <details class="context"><summary>SEC context · char 49,980</summary><code>...ounting Estimates - Accounting for Long-term Contracts/Program Accounting&quot; on pages 49 - 51 and Note 1 to our Consolidated Financial Statements on pages 60 - 70 of this Form 10-K. Our pending acquisition of Spirit AeroSystems Holdings, Inc. (Spirit) subjects us to various risks and uncertainties, including risks that we may not complete the acquisition or realize the anticipated benefits in the expected timeframe or at all. On June 30, 2024, we entered into an Agreement a...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0000012927-25-000015</span>
+    <span class="filed">filed 2025-02-03</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000001292725000015/ba-20241231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+<article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2026</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2025</span> · <span>Item 1A Risk Factors</span> · <span>P0198</span></div>
+    </div>
+    <span class="pill pill-amber ">Reworded</span>
+  </header>
+  <blockquote class="quote-text"><del class="diff-del">Our pending acquisition of</del> <ins class="diff-ins">The</ins> Spirit <del class="diff-del">AeroSystems Holdings, Inc. (Spirit) subjects us to various risks and uncertainties</del> <ins class="diff-ins">Acquisition closed in December 2025</ins></blockquote>
+  <details class="context"><summary>SEC context · char 53,366</summary><code>...lated charges, amortization of expenses related to intangibles, charges for impairment of long-term assets, credit guarantees, partner performance and indemnification obligations. The Spirit Acquisition closed in December 2025, and difficulties in integrating Spirit may result in the failure to realize anticipated benefits of the acquisition (including anticipated synergies and safety and quality improv...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0001628280-26-004357</span>
+    <span class="filed">filed 2026-01-30</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+</div>
+    </div>
+  </td>
+</tr>
+<tr class="detail-row" id="detail-6" hidden>
+  <td colspan="8">
+    <div class="detail-shell">
+      <div class="detail-head">
+        <div>
+          <div class="detail-eyebrow">F07 · Risk language · Medium</div>
+          <h3>Climate change risk factor added</h3>
+          <div class="detail-topic">climate change</div>
+        </div>
+        <div class="detail-stats">
+          <span>2 filings</span>
+          <span>3y span</span>
+          <span>Single form</span>
+        </div>
+      </div>
+      <p class="detail-explanation">The 2019 10-K addresses environmental liabilities but does not contain the later climate-change risk heading; the 2022 10-K includes a specific climate-change risk factor.</p>
+      <p class="detail-summary">Climate-change risk language appears as a separate risk factor in the 2022 10-K, in addition to the earlier environmental-liability language.</p>
+      <div class="diff-note">Earliest → latest wording: <span class="diff-ins">+18 added</span> <span class="diff-del">−10 removed</span> · 1 unchanged words</div>
+      <div class="quote-grid"><article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2020</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2019</span> · <span>Item 1A Risk Factors</span> · <span>P0215</span></div>
+    </div>
+    <span class="pill pill-blue ">First appears</span>
+  </header>
+  <blockquote class="quote-text">Our operations expose us to the risk of material environmental liabilities.</blockquote>
+  <details class="context"><summary>SEC context · char 63,550</summary><code>...it contributions are not directly related, the key economic factors that affect GAAP expense would also likely affect the amount of cash or stock we would contribute to our plans. Our operations expose us to the risk of material environmental liabilities. We are subject to various U.S. federal, state, local and non-U.S. laws and regulations related to environmental protection, including the discharge, treatment, storage, disposal a...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0000012927-20-000014</span>
+    <span class="filed">filed 2020-01-31</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000001292720000014/a201912dec3110k.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+<article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2023</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2022</span> · <span>Item 1A Risk Factors</span> · <span>P0232</span></div>
+    </div>
+    <span class="pill pill-blue ">First appears</span>
+  </header>
+  <blockquote class="quote-text"><del class="diff-del">Our operations expose us</del> <ins class="diff-ins">We may be adversely affected by global climate change or by legal, regulatory or market responses</ins> to <del class="diff-del">the risk of material environmental liabilities.</del> <ins class="diff-ins">such change.</ins></blockquote>
+  <details class="context"><summary>SEC context · char 62,999</summary><code>...emediation requirements could result in additional costs. For additional information relating to environmental contingencies, see Note 13 to our Consolidated Financial Statements. We may be adversely affected by global climate change or by legal, regulatory or market responses to such change. Increasing stakeholder environmental, social and governance (ESG) expectations, physical and transition risks associated with climate change, emerging ESG regulation, contractual...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0000012927-23-000007</span>
+    <span class="filed">filed 2023-01-27</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000001292723000007/ba-20221231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+</div>
+    </div>
+  </td>
+</tr>
+<tr class="detail-row" id="detail-7" hidden>
+  <td colspan="8">
+    <div class="detail-shell">
+      <div class="detail-head">
+        <div>
+          <div class="detail-eyebrow">F08 · Metric definition · High</div>
+          <h3>Reportable segment count reduced</h3>
+          <div class="detail-topic">segment reporting</div>
+        </div>
+        <div class="detail-stats">
+          <span>2 filings</span>
+          <span>1y span</span>
+          <span>Single form</span>
+        </div>
+      </div>
+      <p class="detail-explanation">The 2022 10-K lists four reportable segments including Boeing Capital, while the 2023 10-K states that the company now operates in three reportable segments.</p>
+      <p class="detail-summary">Segment reporting changed from four reportable segments, including BCC, to three reportable segments.</p>
+      <div class="diff-note">Earliest → latest wording: <span class="diff-ins">+14 added</span> <span class="diff-del">−6 removed</span> · 5 unchanged words</div>
+      <div class="quote-grid"><article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2023</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2022</span> · <span>Note 22 Segment and Revenue Information</span> · <span>P1937</span></div>
+    </div>
+    <span class="pill pill-blue ">First appears</span>
+  </header>
+  <blockquote class="quote-text">We operate in four reportable segments: BCA, BDS, BGS and BCC.</blockquote>
+  <details class="context"><summary>SEC context · char 393,416</summary><code>...Note 22 - Segment and Revenue Information Our primary profitability measurements to review a segment&#x27;s operating results are Earnings/(loss) from operations and operating margins. We operate in four reportable segments: BCA, BDS, BGS and BCC. All other activities fall within Unallocated items, eliminations and other. See page 58 for the Summary of Business Segment Data, which is an integral part of this note. BCA devel...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0000012927-23-000007</span>
+    <span class="filed">filed 2023-01-27</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000001292723000007/ba-20221231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+<article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2024</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2023</span> · <span>Note 1 Summary of Significant Accounting Policies</span> · <span>P0956</span></div>
+    </div>
+    <span class="pill pill-amber ">Revised</span>
+  </header>
+  <blockquote class="quote-text"><del class="diff-del">We</del> <ins class="diff-ins">we now</ins> operate in <del class="diff-del">four</del> <ins class="diff-ins">three</ins> reportable segments: <del class="diff-del">BCA, BDS, BGS</del> <ins class="diff-ins">Commercial Airplanes (BCA), Defense, Space &amp; Security (BDS),</ins> and <del class="diff-del">BCC.</del> <ins class="diff-ins">Global Services (BGS).</ins></blockquote>
+  <details class="context"><summary>SEC context · char 194,034</summary><code>...idiaries and variable interest entities that are required to be consolidated. All significant intercompany accounts and transactions have been eliminated. As described in Note 22, we now operate in three reportable segments: Commercial Airplanes (BCA), Defense, Space &amp; Security (BDS), and Global Services (BGS). As a result, prior period amounts have been reclassified to conform to current period presentation. Principles of Consolidation and Basis of Presentation The Consolidated Financia...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0000012927-24-000010</span>
+    <span class="filed">filed 2024-01-31</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000001292724000010/ba-20231231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+</div>
+    </div>
+  </td>
+</tr>
+<tr class="detail-row" id="detail-8" hidden>
+  <td colspan="8">
+    <div class="detail-shell">
+      <div class="detail-head">
+        <div>
+          <div class="detail-eyebrow">F09 · Metric definition · Medium</div>
+          <h3>Individual performance multiplier cap lowered</h3>
+          <div class="detail-topic">annual incentive individual performance score</div>
+        </div>
+        <div class="detail-stats">
+          <span>1 filings</span>
+          <span>0y span</span>
+          <span>Single form</span>
+        </div>
+      </div>
+      <p class="detail-explanation">The 2022 proxy shows an individual performance score range of 0% to 200%; the 2024 proxy states that the upper limit was lowered from 200% to 120% beginning with 2023 payout decisions.</p>
+      <p class="detail-summary">The maximum individual performance multiplier for NEO annual incentives moved from 200% to 120%.</p>
+      
+      <div class="quote-grid"><article class="quote-card quote-missing">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-DEF14A-2022</div>
+      <div class="quote-meta"><span class="meta-form">DEF 14A</span> · <span>FY2021</span> · <span>Compensation Discussion and Analysis</span> · <span>P0903</span></div>
+    </div>
+    <span class="pill pill-blue ">First appears</span>
+  </header>
+  <blockquote class="quote-text">Individual performance score range | 0% to 200%</blockquote>
+  
+  <footer class="quote-foot">
+    <span class="badge badge-missing">NOT VERIFIED</span>
+    <span class="accession">accession 0001193125-22-073265</span>
+    <span class="filed">filed 2022-03-11</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000119312522073265/d240748ddef14a.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+<article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-DEF14A-2024</div>
+      <div class="quote-meta"><span class="meta-form">DEF 14A</span> · <span>FY2023</span> · <span>Compensation Discussion and Analysis</span> · <span>P0758</span></div>
+    </div>
+    <span class="pill pill-amber ">Revised</span>
+  </header>
+  <blockquote class="quote-text">lowered the upper limit on NEO individual performance scores from 200% to 120%</blockquote>
+  <details class="context"><summary>SEC context · char 163,036</summary><code>...nnual incentive payouts, and can be used to increase or decrease that NEO&#x27;s payout. To address shareholder concerns about the potential range of scores, the Compensation Committee lowered the upper limit on NEO individual performance scores from 200% to 120%, beginning with 2023 annual incentive payout decisions. Concern regarding use of discretion in determining Company Performance Scores | Some shareholders also inquired about the C...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0001193125-24-088568</span>
+    <span class="filed">filed 2024-04-05</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000119312524088568/d550077ddef14a.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+</div>
+    </div>
+  </td>
+</tr>
+<tr class="detail-row" id="detail-9" hidden>
+  <td colspan="8">
+    <div class="detail-shell">
+      <div class="detail-head">
+        <div>
+          <div class="detail-eyebrow">F10 · 10-K / proxy comparison · Low</div>
+          <h3>Annual incentive score disclosed in proxy</h3>
+          <div class="detail-topic">2025 annual incentive outcome</div>
+        </div>
+        <div class="detail-stats">
+          <span>1 filings</span>
+          <span>0y span</span>
+          <span>Single form</span>
+        </div>
+      </div>
+      <p class="detail-explanation">The 2025 10-K describes annual incentive compensation generally as based on company and individual performance; the 2026 proxy states that the One Company Score for the 2025 annual incentive plan was 131%.</p>
+      <p class="detail-summary">The 10-K gives the general basis for annual incentives, while the proxy provides the specific 131% One Company Score for 2025.</p>
+      
+      <div class="quote-grid"><article class="quote-card quote-missing">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-10K-2026</div>
+      <div class="quote-meta"><span class="meta-form">10-K</span> · <span>FY2025</span> · <span>Summary Compensation Table footnotes</span> · <span>P1007</span></div>
+    </div>
+    <span class="pill pill-blue ">First appears</span>
+  </header>
+  <blockquote class="quote-text">Amounts reflect annual incentive compensation, which is based on company and individual performance</blockquote>
+  
+  <footer class="quote-foot">
+    <span class="badge badge-missing">NOT VERIFIED</span>
+    <span class="accession">accession 0001628280-26-004357</span>
+    <span class="filed">filed 2026-01-30</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+<article class="quote-card ">
+  <header class="quote-head">
+    <div>
+      <div class="quote-filing">BA-DEF14A-2026</div>
+      <div class="quote-meta"><span class="meta-form">DEF 14A</span> · <span>FY2025</span> · <span>Compensation Discussion and Analysis</span> · <span>P0878</span></div>
+    </div>
+    <span class="pill pill-purple ">Proxy metric</span>
+  </header>
+  <blockquote class="quote-text">The financial and operational performance described above resulted in a One Company Score of 131% for our 2025 annual incentive plan.</blockquote>
+  <details class="context"><summary>SEC context · char 184,110</summary><code>...ard milestones underlying our long-range business plan, including for key derivative and fixed price development programs, and to improve our ability to meet customer commitments. The financial and operational performance described above resulted in a One Company Score of 131% for our 2025 annual incentive plan. Individual Performance Score . The individual performance score for each NEO acts as a multiplier (ranging from 0% to 120%) to each NEO&#x27;s calculated incentive payout, and can serv...</code></details>
+  <footer class="quote-foot">
+    <span class="badge badge-exact">VERIFIED EXACT</span>
+    <span class="accession">accession 0001193125-26-096787</span>
+    <span class="filed">filed 2026-03-06</span>
+    <a class="sec-link" href="https://www.sec.gov/Archives/edgar/data/12927/000119312526096787/d39411ddef14a.htm" target="_blank" rel="noopener noreferrer">sec.gov ↗</a>
+  </footer>
+</article>
+</div>
+    </div>
+  </td>
+</tr>
+
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small">Click any row or status pill to expand the chronological
+    verified SEC excerpts. Pills summarize the status label attached to each
+    evidence item; the quote is the source of truth.</p>
+  </section>
+
+  <section class="panel" id="comparison">
+  <div class="panel-head">
+    <h2>Savant vs 64K RAG</h2>
+    <span class="panel-kicker">controlled baseline · same corpus · same prompt · same verifier</span>
+  </div>
+  <div class="recall-hero">
+    <div>
+      <div class="recall-label">Verified-finding recall on the 64K baseline</div>
+      <div class="recall-value">14.3%</div>
+    </div>
+    <div class="recall-bar"><span style="width:14.3%"></span></div>
+    <div class="recall-meta">Precision 11.1% · 7 full-context findings verified</div>
+  </div>
+  <div class="table-wrap">
+    <table class="comparison-table">
+      <thead>
+        <tr><th>Metric</th><th>Full archive · Savant</th><th>64K BM25 + TF-IDF RAG</th></tr>
+      </thead>
+      <tbody><tr><th>Findings verified</th><td>7</td><td>9</td></tr><tr><th>Verified rate</th><td>70%</td><td>90%</td></tr><tr><th>Evidence items</th><td>22</td><td>20</td></tr><tr><th>Exact quotes</th><td>19</td><td>19</td></tr><tr><th>Normalized quotes</th><td>0</td><td>0</td></tr><tr><th>Anchor-only quotes</th><td>0</td><td>1</td></tr><tr><th>Missing quotes</th><td>3</td><td>0</td></tr><tr><th>Quote accuracy</th><td>86.4%</td><td>100.0%</td></tr><tr><th>Cross-form findings</th><td>0</td><td>1</td></tr><tr><th>Max year span</th><td>5y</td><td>6y</td></tr><tr><th>Context tokens</th><td>1,366,587</td><td>51,868</td></tr><tr><th>Latency</th><td>159.7s</td><td>153.4s</td></tr></tbody>
+    </table>
+  </div>
+  <p class="muted small">Full-context findings not matched by the 64K run: F01, F04, F05, F06, F07, F08</p>
+  <p class="muted small">A 64K retriever can surface passages that look similar to an
+  audit query. It cannot retrieve a clause that is absent from a later filing, which is
+  the evidence a removal finding needs. The comparison is descriptive, not a
+  performance guarantee.</p>
+</section>
+
+  <section class="panel" id="method">
+  <div class="panel-head">
+    <h2>Method &amp; verification</h2>
+    <span class="panel-kicker">mechanical, reproducible, offline-safe</span>
+  </div>
+  <div class="method-grid">
+    <div>
+      <h3>Every quote is checked</h3>
+      <p>The verifier re-reads the cleaned SEC filing text and searches each
+      citation in three ways: exact substring, normalized substring (collapsed
+      whitespace, folded punctuation, case-insensitive), and a longest
+      contiguous word-run anchor covering at least 60% of the quote. Exact
+      character offsets, accession numbers, filing dates, and direct
+      <code>sec.gov</code> archive URLs are attached to every match.</p>
+    </div>
+    <div>
+      <h3>Why the whole archive</h3>
+      <p>A reworded risk factor can be found by retrieval. A removed risk factor
+      cannot: the evidence is an absence in a later filing plus the earlier
+      clause that is no longer present. The full-context request keeps every
+      year and every form in view at once, so the comparison is not limited to
+      the top-ranked passages of a single query.</p>
+    </div>
+    <div>
+      <h3>Neutral by construction</h3>
+      <p>Findings describe textual differences with factual verbs: removed,
+      reworded, first appears, revised, added, expanded, narrowed, met, not met.
+      The report does not infer intent or motive, does not characterize any
+      difference as improper, and includes no company logos or endorsement. It
+      is not investment advice.</p>
+    </div>
+  </div>
+</section>
+
+
+  <footer>
+    <strong>filing-drift</strong> · public SEC EDGAR filings · textual comparison only.
+    This report describes differences in public filings; it does not infer intent or
+    motive, does not characterize any difference as improper, and is not investment
+    advice. No company logos or endorsement are included.
+     · generated 2026-12-09T22:18:10.337941+00:00
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var rows = Array.prototype.slice.call(document.querySelectorAll("tr.finding-row"));
+  var category = document.getElementById("filter-category");
+  var severity = document.getElementById("filter-severity");
+  var crossForm = document.getElementById("filter-cross-form");
+  var verifiedOnly = document.getElementById("filter-verified");
+  var countLabel = document.getElementById("filter-count");
+
+  function detailFor(row) {
+    return document.getElementById(row.getAttribute("data-detail"));
+  }
+
+  function setOpen(row, open) {
+    var detail = detailFor(row);
+    if (!detail) return;
+    detail.hidden = !open;
+    row.classList.toggle("open", open);
+    var button = row.querySelector(".row-toggle");
+    if (button) button.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function toggle(row) {
+    if (row.hidden) return;
+    var detail = detailFor(row);
+    if (!detail) return;
+    setOpen(row, detail.hidden);
+  }
+
+  function applyFilters() {
+    var cat = category ? category.value : "all";
+    var sev = severity ? severity.value : "all";
+    var cross = crossForm && crossForm.checked;
+    var verified = verifiedOnly && verifiedOnly.checked;
+    var shown = 0;
+    rows.forEach(function (row) {
+      var visible = true;
+      if (cat !== "all" && row.getAttribute("data-category") !== cat) visible = false;
+      if (sev !== "all" && row.getAttribute("data-severity") !== sev) visible = false;
+      if (cross && row.getAttribute("data-cross-form") !== "1") visible = false;
+      if (verified && row.getAttribute("data-verified") !== "1") visible = false;
+      row.hidden = !visible;
+      if (!visible) setOpen(row, false);
+      if (visible) shown += 1;
+    });
+    if (countLabel) countLabel.textContent = shown + " findings";
+  }
+
+  rows.forEach(function (row) {
+    row.addEventListener("click", function (event) {
+      if (event.target.closest("a, button, select, input, label")) {
+        if (event.target.closest(".row-toggle")) toggle(row);
+        return;
+      }
+      toggle(row);
+    });
+    row.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggle(row);
+      }
+    });
+    row.setAttribute("tabindex", "0");
+  });
+
+  document.querySelectorAll("[data-toggle]").forEach(function (node) {
+    if (node.classList.contains("row-toggle")) return;
+    node.addEventListener("click", function (event) {
+      event.stopPropagation();
+      var row = node.closest("tr.finding-row");
+      if (row) toggle(row);
+    });
+  });
+
+  [category, severity, crossForm, verifiedOnly].forEach(function (node) {
+    if (node) node.addEventListener("change", applyFilters);
+  });
+
+  var expandAll = document.getElementById("expand-all");
+  if (expandAll) expandAll.addEventListener("click", function () {
+    rows.forEach(function (row) { if (!row.hidden) setOpen(row, true); });
+  });
+  var collapseAll = document.getElementById("collapse-all");
+  if (collapseAll) collapseAll.addEventListener("click", function () {
+    rows.forEach(function (row) { setOpen(row, false); });
+  });
+
+  applyFilters();
+})();
+</script>
+</body>
+</html>

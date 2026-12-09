@@ -1,0 +1,2978 @@
+{
+  "savant_full": {
+    "findings_total": 10,
+    "findings_verified": 7,
+    "verified_rate": 0.7,
+    "evidence_total": 22,
+    "evidence_exact": 19,
+    "evidence_normalized": 0,
+    "evidence_substring_anchor": 0,
+    "evidence_missing": 3,
+    "quote_accuracy": 0.8636,
+    "hallucinated_quote_rate": 0.1364,
+    "cross_form_findings": 0,
+    "max_year_span": 5,
+    "filings_count": 14,
+    "tokens_in_request": 1366587,
+    "context_tokens": 1364071,
+    "elapsed_s": 159.68,
+    "findings": [
+      {
+        "id": "F01",
+        "category": "target_revision",
+        "severity": "high",
+        "title": "737 production rate targets changed",
+        "topic": "737 production rate",
+        "explanation": "The 2022 10-K reports a 737 rate of 31 per month, the 2023 10-K reports 38 per month, and the 2025 10-K states a plan to reach 47 per month in 2026.",
+        "factual_summary": "The stated 737 production rate rose from 31 per month for 2022 to 38 per month for 2023, with a 2026 target of 47 per month stated in the 2025 10-K.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2023",
+            "form": "10-K",
+            "fiscal_year": 2022,
+            "section": "Item 7 MD&A - Commercial Airplanes",
+            "para_id": "P0470",
+            "quote": "We increased the production rate to 31 per month in 2022",
+            "status_label": "Revised target",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 110467,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292723000007/ba-20221231.htm",
+            "accession": "0000012927-23-000007",
+            "filing_date": "2023-01-27",
+            "context_snippet": "...rogram The accounting quantity for the 737 program increased by 400 units during 2022 due to the program's normal progress of obtaining additional orders and delivering airplanes. We increased the production rate to 31 per month in 2022, and expect to implement further gradual production rate increases based on market demand and supply chain capacity. We expensed abnormal production costs of $188 million and $1,8...",
+            "matched_text": "We increased the production rate to 31 per month in 2022",
+            "anchor_ratio": 1.0,
+            "quote_length": 56,
+            "derived_para_id": "P0470",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2024",
+            "form": "10-K",
+            "fiscal_year": 2023,
+            "section": "Item 7 MD&A - Commercial Airplanes",
+            "para_id": "P0486",
+            "quote": "We are currently producing at a rate of 38 per month.",
+            "status_label": "Revised target",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 117967,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292724000010/ba-20231231.htm",
+            "accession": "0000012927-24-000010",
+            "filing_date": "2024-01-31",
+            "context_snippet": "...rogram The accounting quantity for the 737 program increased by 800 units during 2023 due to the program's normal progress of obtaining additional orders and delivering airplanes. We are currently producing at a rate of 38 per month. On January 5, 2024, an Alaska Airlines 737-9 flight made an emergency landing after a mid-exit door plug detached in flight. Following the accident, the Federal Aviation Administr...",
+            "matched_text": "We are currently producing at a rate of 38 per month.",
+            "anchor_ratio": 1.0,
+            "quote_length": 53,
+            "derived_para_id": "P0486",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "We increased the production rate to 31 per month in 2022",
+              "to_text": "We are currently producing at a rate of 38 per month.",
+              "tokens": [
+                {
+                  "op": "equal",
+                  "text": "We"
+                },
+                {
+                  "op": "delete",
+                  "text": "increased the production"
+                },
+                {
+                  "op": "insert",
+                  "text": "are currently producing at a"
+                },
+                {
+                  "op": "equal",
+                  "text": "rate"
+                },
+                {
+                  "op": "delete",
+                  "text": "to 31"
+                },
+                {
+                  "op": "insert",
+                  "text": "of 38"
+                },
+                {
+                  "op": "equal",
+                  "text": "per"
+                },
+                {
+                  "op": "delete",
+                  "text": "month in 2022"
+                },
+                {
+                  "op": "insert",
+                  "text": "month."
+                }
+              ],
+              "stats": {
+                "inserted_words": 8,
+                "deleted_words": 8,
+                "equal_words": 3
+              }
+            }
+          },
+          {
+            "index": 2,
+            "filing_id": "BA-10K-2026",
+            "form": "10-K",
+            "fiscal_year": 2025,
+            "section": "Item 1A Risk Factors",
+            "para_id": "P0150",
+            "quote": "increasing the 737 production rate to 47 per month in 2026",
+            "status_label": "Revised target",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 31168,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+            "accession": "0001628280-26-004357",
+            "filing_date": "2026-01-30",
+            "context_snippet": "...to increase production rates on several of our commercial aircraft programs, while continuing ongoing development and production of new or derivative aircraft. These plans include increasing the 737 production rate to 47 per month in 2026, as well as further production rate increases that will require a new production line. There is risk that planned production rate increases may be delayed or not occur at all if o...",
+            "matched_text": "increasing the 737 production rate to 47 per month in 2026",
+            "anchor_ratio": 1.0,
+            "quote_length": 58,
+            "derived_para_id": "P0150",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "We are currently producing at a rate of 38 per month.",
+              "to_text": "increasing the 737 production rate to 47 per month in 2026",
+              "tokens": [
+                {
+                  "op": "delete",
+                  "text": "We are currently producing at a"
+                },
+                {
+                  "op": "insert",
+                  "text": "increasing the 737 production"
+                },
+                {
+                  "op": "equal",
+                  "text": "rate"
+                },
+                {
+                  "op": "delete",
+                  "text": "of 38"
+                },
+                {
+                  "op": "insert",
+                  "text": "to 47"
+                },
+                {
+                  "op": "equal",
+                  "text": "per"
+                },
+                {
+                  "op": "delete",
+                  "text": "month."
+                },
+                {
+                  "op": "insert",
+                  "text": "month in 2026"
+                }
+              ],
+              "stats": {
+                "inserted_words": 9,
+                "deleted_words": 9,
+                "equal_words": 2
+              }
+            }
+          }
+        ],
+        "year_span": 3,
+        "filings_spanned": 3,
+        "cross_form": false,
+        "verified": true,
+        "match_counts": {
+          "exact": 3
+        },
+        "earliest_quote": "We increased the production rate to 31 per month in 2022",
+        "latest_quote": "increasing the 737 production rate to 47 per month in 2026",
+        "start_year": 2022,
+        "end_year": 2025,
+        "word_diff": {
+          "from_text": "We increased the production rate to 31 per month in 2022",
+          "to_text": "increasing the 737 production rate to 47 per month in 2026",
+          "tokens": [
+            {
+              "op": "delete",
+              "text": "We increased"
+            },
+            {
+              "op": "insert",
+              "text": "increasing"
+            },
+            {
+              "op": "equal",
+              "text": "the"
+            },
+            {
+              "op": "insert",
+              "text": "737"
+            },
+            {
+              "op": "equal",
+              "text": "production rate to"
+            },
+            {
+              "op": "delete",
+              "text": "31"
+            },
+            {
+              "op": "insert",
+              "text": "47"
+            },
+            {
+              "op": "equal",
+              "text": "per month in"
+            },
+            {
+              "op": "delete",
+              "text": "2022"
+            },
+            {
+              "op": "insert",
+              "text": "2026"
+            }
+          ],
+          "stats": {
+            "inserted_words": 4,
+            "deleted_words": 4,
+            "equal_words": 7
+          }
+        }
+      },
+      {
+        "id": "F02",
+        "category": "target_revision",
+        "severity": "high",
+        "title": "777X first delivery date moved",
+        "topic": "777X entry into service",
+        "explanation": "The 2021 10-K says the 777X-9 first delivery was expected in 2025, the 2024 10-K says it was delayed to 2026, and the 2025 10-K says 2027.",
+        "factual_summary": "The expected first 777X-9 delivery moved from 2025 in the 2021 10-K to 2026 in the 2024 10-K and to 2027 in the 2025 10-K.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2022",
+            "form": "10-K",
+            "fiscal_year": 2021,
+            "section": "Item 7 MD&A - 777 and 777X Programs",
+            "para_id": "P0479",
+            "quote": "revised the estimated first delivery date of the 777X-9, previously expected in late 2023, and now expect it will occur in 2025",
+            "status_label": "Revised target",
+            "filing_exists": true,
+            "match_type": "missing",
+            "char_offset": null,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292722000010/ba-20211231.htm",
+            "accession": "0000012927-22-000010",
+            "filing_date": "2022-01-31",
+            "context_snippet": "",
+            "matched_text": "",
+            "anchor_ratio": 0.3913,
+            "quote_length": 127,
+            "derived_para_id": "",
+            "para_id_matches": false,
+            "verified": false,
+            "exact_or_normalized": false,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2025",
+            "form": "10-K",
+            "fiscal_year": 2024,
+            "section": "Item 7 MD&A - 777 and 777X Programs",
+            "para_id": "P0525",
+            "quote": "the anticipated first delivery of the 777-9 was delayed to 2026",
+            "status_label": "Revised target",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 136248,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292725000015/ba-20241231.htm",
+            "accession": "0000012927-25-000015",
+            "filing_date": "2025-02-03",
+            "context_snippet": "...testing was paused starting in August and resumed in January. During the third quarter of 2024, based on flight test delays and our revised assessment of certification timelines, the anticipated first delivery of the 777-9 was delayed to 2026 and the 777-8 Freighter moved to 2028. First delivery of the 777-8 passenger aircraft is not expected to occur before 2030. In addition, we decided to slow the production rate ram...",
+            "matched_text": "the anticipated first delivery of the 777-9 was delayed to 2026",
+            "anchor_ratio": 1.0,
+            "quote_length": 63,
+            "derived_para_id": "P0525",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 2,
+            "filing_id": "BA-10K-2026",
+            "form": "10-K",
+            "fiscal_year": 2025,
+            "section": "Item 7 MD&A - 777 and 777X Programs",
+            "para_id": "P0531",
+            "quote": "We continue to expect first delivery of the 777-9 to occur in 2027.",
+            "status_label": "Revised target",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 138126,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+            "accession": "0001628280-26-004357",
+            "filing_date": "2026-01-30",
+            "context_snippet": "...e identified a potential durability issue on the engine. We are continuing certification flight testing as we work with the supplier to determine root cause and corrective action. We continue to expect first delivery of the 777-9 to occur in 2027. We continue to anticipate first delivery of the 777-8 Freighter to occur approximately two years after the first delivery of the 777-9. First delivery of the 777-8 passenger aircr...",
+            "matched_text": "We continue to expect first delivery of the 777-9 to occur in 2027.",
+            "anchor_ratio": 1.0,
+            "quote_length": 67,
+            "derived_para_id": "P0531",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "the anticipated first delivery of the 777-9 was delayed to 2026",
+              "to_text": "We continue to expect first delivery of the 777-9 to occur in 2027.",
+              "tokens": [
+                {
+                  "op": "delete",
+                  "text": "the anticipated"
+                },
+                {
+                  "op": "insert",
+                  "text": "We continue to expect"
+                },
+                {
+                  "op": "equal",
+                  "text": "first delivery of the 777-9"
+                },
+                {
+                  "op": "delete",
+                  "text": "was delayed"
+                },
+                {
+                  "op": "equal",
+                  "text": "to"
+                },
+                {
+                  "op": "delete",
+                  "text": "2026"
+                },
+                {
+                  "op": "insert",
+                  "text": "occur in 2027."
+                }
+              ],
+              "stats": {
+                "inserted_words": 7,
+                "deleted_words": 5,
+                "equal_words": 6
+              }
+            }
+          }
+        ],
+        "year_span": 1,
+        "filings_spanned": 2,
+        "cross_form": false,
+        "verified": false,
+        "match_counts": {
+          "missing": 1,
+          "exact": 2
+        },
+        "earliest_quote": "the anticipated first delivery of the 777-9 was delayed to 2026",
+        "latest_quote": "We continue to expect first delivery of the 777-9 to occur in 2027.",
+        "start_year": 2024,
+        "end_year": 2025,
+        "word_diff": {
+          "from_text": "the anticipated first delivery of the 777-9 was delayed to 2026",
+          "to_text": "We continue to expect first delivery of the 777-9 to occur in 2027.",
+          "tokens": [
+            {
+              "op": "delete",
+              "text": "the anticipated"
+            },
+            {
+              "op": "insert",
+              "text": "We continue to expect"
+            },
+            {
+              "op": "equal",
+              "text": "first delivery of the 777-9"
+            },
+            {
+              "op": "delete",
+              "text": "was delayed"
+            },
+            {
+              "op": "equal",
+              "text": "to"
+            },
+            {
+              "op": "delete",
+              "text": "2026"
+            },
+            {
+              "op": "insert",
+              "text": "occur in 2027."
+            }
+          ],
+          "stats": {
+            "inserted_words": 7,
+            "deleted_words": 5,
+            "equal_words": 6
+          }
+        }
+      },
+      {
+        "id": "F03",
+        "category": "target_revision",
+        "severity": "medium",
+        "title": "787 production rate plan reversed",
+        "topic": "787 production rate",
+        "explanation": "The 2020 10-K states a plan to reduce the 787 rate to 5 per month in 2021, while the 2025 10-K reports that the rate rose from five to seven per month in 2025.",
+        "factual_summary": "A planned 787 reduction to 5 per month in 2021 is followed by a reported increase from five to seven per month in 2025.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2021",
+            "form": "10-K",
+            "fiscal_year": 2020,
+            "section": "Item 7 MD&A - 787 Program",
+            "para_id": "P0536",
+            "quote": "we now plan to reduce to 5 per month in 2021",
+            "status_label": "Revised target",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 137502,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292721000011/ba-20201231.htm",
+            "accession": "0000012927-21-000011",
+            "filing_date": "2021-02-01",
+            "context_snippet": "...f 14 per month and had planned to adjust the 787 production rate to 12 per month in late 2020 and to 10 per month in early 2021. Due to the impacts of COVID-19 on customer demand, we now plan to reduce to 5 per month in 2021. As a result of the planned production rate changes, we reduced the accounting quantity for the 787 program by 100 units during the first quarter of 2020. The 787 program has near...",
+            "matched_text": "we now plan to reduce to 5 per month in 2021",
+            "anchor_ratio": 1.0,
+            "quote_length": 44,
+            "derived_para_id": "P0536",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2026",
+            "form": "10-K",
+            "fiscal_year": 2025,
+            "section": "Item 7 MD&A - 787 Program",
+            "para_id": "P0533",
+            "quote": "we increased the production rate from five to seven per month",
+            "status_label": "Revised target",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 139406,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+            "accession": "0001628280-26-004357",
+            "filing_date": "2026-01-30",
+            "context_snippet": "...wed to below five per month while addressing performance challenges and supply chain constraints. In 2025, while continuing to monitor supply chain health and factory performance, we increased the production rate from five to seven per month. We began increasing the production rate to eight per month during the fourth quarter of 2025 and continue to work toward stabilizing production. In February 2025, we completed th...",
+            "matched_text": "we increased the production rate from five to seven per month",
+            "anchor_ratio": 1.0,
+            "quote_length": 61,
+            "derived_para_id": "P0533",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "we now plan to reduce to 5 per month in 2021",
+              "to_text": "we increased the production rate from five to seven per month",
+              "tokens": [
+                {
+                  "op": "equal",
+                  "text": "we"
+                },
+                {
+                  "op": "delete",
+                  "text": "now plan"
+                },
+                {
+                  "op": "insert",
+                  "text": "increased the production rate from five"
+                },
+                {
+                  "op": "equal",
+                  "text": "to"
+                },
+                {
+                  "op": "delete",
+                  "text": "reduce to 5"
+                },
+                {
+                  "op": "insert",
+                  "text": "seven"
+                },
+                {
+                  "op": "equal",
+                  "text": "per month"
+                },
+                {
+                  "op": "delete",
+                  "text": "in 2021"
+                }
+              ],
+              "stats": {
+                "inserted_words": 7,
+                "deleted_words": 7,
+                "equal_words": 4
+              }
+            }
+          }
+        ],
+        "year_span": 5,
+        "filings_spanned": 2,
+        "cross_form": false,
+        "verified": true,
+        "match_counts": {
+          "exact": 2
+        },
+        "earliest_quote": "we now plan to reduce to 5 per month in 2021",
+        "latest_quote": "we increased the production rate from five to seven per month",
+        "start_year": 2020,
+        "end_year": 2025,
+        "word_diff": {
+          "from_text": "we now plan to reduce to 5 per month in 2021",
+          "to_text": "we increased the production rate from five to seven per month",
+          "tokens": [
+            {
+              "op": "equal",
+              "text": "we"
+            },
+            {
+              "op": "delete",
+              "text": "now plan"
+            },
+            {
+              "op": "insert",
+              "text": "increased the production rate from five"
+            },
+            {
+              "op": "equal",
+              "text": "to"
+            },
+            {
+              "op": "delete",
+              "text": "reduce to 5"
+            },
+            {
+              "op": "insert",
+              "text": "seven"
+            },
+            {
+              "op": "equal",
+              "text": "per month"
+            },
+            {
+              "op": "delete",
+              "text": "in 2021"
+            }
+          ],
+          "stats": {
+            "inserted_words": 7,
+            "deleted_words": 7,
+            "equal_words": 4
+          }
+        }
+      },
+      {
+        "id": "F04",
+        "category": "metric_definition_change",
+        "severity": "medium",
+        "title": "737 accounting quantity reduced then raised",
+        "topic": "737 program accounting quantity",
+        "explanation": "The 2020 10-K reports a reduction in the 737 program accounting quantity from 10,400 to 10,000, while the 2025 10-K reports an increase of 800 units during 2025.",
+        "factual_summary": "The 737 accounting quantity was cut to 10,000 in 2020 and later increased by 800 units in 2025.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2021",
+            "form": "10-K",
+            "fiscal_year": 2020,
+            "section": "Item 7 MD&A - 737 Program",
+            "para_id": "P0526",
+            "quote": "We reduced the program accounting quantity from 10,400 at December 31, 2019 to 10,000 at March 31, 2020.",
+            "status_label": "Revised",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 132187,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292721000011/ba-20201231.htm",
+            "accession": "0000012927-21-000011",
+            "filing_date": "2021-02-01",
+            "context_snippet": "...eady completed aircraft that has not been sold and is being remarketed. ** See 777 and 777X Programs for discussion of the 777X accounting quantity. Program Highlights 737 Program We reduced the program accounting quantity from 10,400 at December 31, 2019 to 10,000 at March 31, 2020. This reflects a slower than previously planned production rate ramp-up caused by commercial airline industry uncertainty due to the impact of COVID-19. See further discussion of t...",
+            "matched_text": "We reduced the program accounting quantity from 10,400 at December 31, 2019 to 10,000 at March 31, 2020.",
+            "anchor_ratio": 1.0,
+            "quote_length": 104,
+            "derived_para_id": "P0526",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2026",
+            "form": "10-K",
+            "fiscal_year": 2025,
+            "section": "Item 7 MD&A - 737 Program",
+            "para_id": "P0521",
+            "quote": "We increased the accounting quantity by 800 units during the year ended December 31, 2025",
+            "status_label": "Revised",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 134505,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+            "accession": "0001628280-26-004357",
+            "filing_date": "2026-01-30",
+            "context_snippet": "...e from 42 to 47 in 2026 with the concurrence of the FAA. We are also planning for additional production rate increases beyond 47 per month as well as adding a 737 production line. We increased the accounting quantity by 800 units during the year ended December 31, 2025, due to the program's normal progress of obtaining additional orders and delivering airplanes. In early 2026, we expect to deliver the last 737-8 aircraft produced prior to 2023....",
+            "matched_text": "We increased the accounting quantity by 800 units during the year ended December 31, 2025",
+            "anchor_ratio": 1.0,
+            "quote_length": 89,
+            "derived_para_id": "P0521",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "We reduced the program accounting quantity from 10,400 at December 31, 2019 to 10,000 at March 31, 2020.",
+              "to_text": "We increased the accounting quantity by 800 units during the year ended December 31, 2025",
+              "tokens": [
+                {
+                  "op": "equal",
+                  "text": "We"
+                },
+                {
+                  "op": "delete",
+                  "text": "reduced"
+                },
+                {
+                  "op": "insert",
+                  "text": "increased"
+                },
+                {
+                  "op": "equal",
+                  "text": "the"
+                },
+                {
+                  "op": "delete",
+                  "text": "program"
+                },
+                {
+                  "op": "equal",
+                  "text": "accounting quantity"
+                },
+                {
+                  "op": "delete",
+                  "text": "from 10,400 at"
+                },
+                {
+                  "op": "insert",
+                  "text": "by 800 units during the year ended"
+                },
+                {
+                  "op": "equal",
+                  "text": "December 31,"
+                },
+                {
+                  "op": "delete",
+                  "text": "2019 to 10,000 at March 31, 2020."
+                },
+                {
+                  "op": "insert",
+                  "text": "2025"
+                }
+              ],
+              "stats": {
+                "inserted_words": 9,
+                "deleted_words": 12,
+                "equal_words": 6
+              }
+            }
+          }
+        ],
+        "year_span": 5,
+        "filings_spanned": 2,
+        "cross_form": false,
+        "verified": true,
+        "match_counts": {
+          "exact": 2
+        },
+        "earliest_quote": "We reduced the program accounting quantity from 10,400 at December 31, 2019 to 10,000 at March 31, 2020.",
+        "latest_quote": "We increased the accounting quantity by 800 units during the year ended December 31, 2025",
+        "start_year": 2020,
+        "end_year": 2025,
+        "word_diff": {
+          "from_text": "We reduced the program accounting quantity from 10,400 at December 31, 2019 to 10,000 at March 31, 2020.",
+          "to_text": "We increased the accounting quantity by 800 units during the year ended December 31, 2025",
+          "tokens": [
+            {
+              "op": "equal",
+              "text": "We"
+            },
+            {
+              "op": "delete",
+              "text": "reduced"
+            },
+            {
+              "op": "insert",
+              "text": "increased"
+            },
+            {
+              "op": "equal",
+              "text": "the"
+            },
+            {
+              "op": "delete",
+              "text": "program"
+            },
+            {
+              "op": "equal",
+              "text": "accounting quantity"
+            },
+            {
+              "op": "delete",
+              "text": "from 10,400 at"
+            },
+            {
+              "op": "insert",
+              "text": "by 800 units during the year ended"
+            },
+            {
+              "op": "equal",
+              "text": "December 31,"
+            },
+            {
+              "op": "delete",
+              "text": "2019 to 10,000 at March 31, 2020."
+            },
+            {
+              "op": "insert",
+              "text": "2025"
+            }
+          ],
+          "stats": {
+            "inserted_words": 9,
+            "deleted_words": 12,
+            "equal_words": 6
+          }
+        }
+      },
+      {
+        "id": "F05",
+        "category": "risk_language_change",
+        "severity": "medium",
+        "title": "Dedicated COVID-19 risk section removed",
+        "topic": "COVID-19 risk factors",
+        "explanation": "The 2020 10-K contains a section headed 'Risks Related to COVID-19' with pandemic-specific risk language; later 10-Ks proceed under 'Risks Related to Our Business and Operations' instead.",
+        "factual_summary": "The COVID-19-specific risk heading and related framing in the 2020 10-K are absent from the later 10-K section structure.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2021",
+            "form": "10-K",
+            "fiscal_year": 2020,
+            "section": "Item 1A Risk Factors",
+            "para_id": "P0137",
+            "quote": "We face significant risks related to the spread of the COVID-19 virus",
+            "status_label": "First appears",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 25907,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292721000011/ba-20201231.htm",
+            "accession": "0000012927-21-000011",
+            "filing_date": "2021-02-01",
+            "context_snippet": "...cted future performance. We urge investors to consider carefully the risk factors described below in evaluating the information contained in this report. Risks Related to COVID-19 We face significant risks related to the spread of the COVID-19 virus and developments surrounding the global pandemic have had, and will continue to have, significant effects on our business, financial condition, results of operations, and cash flo...",
+            "matched_text": "We face significant risks related to the spread of the COVID-19 virus",
+            "anchor_ratio": 1.0,
+            "quote_length": 69,
+            "derived_para_id": "P0137",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2024",
+            "form": "10-K",
+            "fiscal_year": 2023,
+            "section": "Item 1A Risk Factors",
+            "para_id": "P0134",
+            "quote": "Risks Related to Our Business and Operations",
+            "status_label": "Removed",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 25498,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292724000010/ba-20231231.htm",
+            "accession": "0000012927-24-000010",
+            "filing_date": "2024-01-31",
+            "context_snippet": "...lly from our past or projected future performance. We urge investors to consider carefully the risk factors described below in evaluating the information contained in this report. Risks Related to Our Business and Operations We depend heavily on commercial airlines, subjecting us to unique risks. Market conditions have a significant impact on demand for our commercial aircraft and related services. Th...",
+            "matched_text": "Risks Related to Our Business and Operations",
+            "anchor_ratio": 1.0,
+            "quote_length": 44,
+            "derived_para_id": "P0134",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "We face significant risks related to the spread of the COVID-19 virus",
+              "to_text": "Risks Related to Our Business and Operations",
+              "tokens": [
+                {
+                  "op": "delete",
+                  "text": "We face significant risks related"
+                },
+                {
+                  "op": "insert",
+                  "text": "Risks Related"
+                },
+                {
+                  "op": "equal",
+                  "text": "to"
+                },
+                {
+                  "op": "delete",
+                  "text": "the spread of the COVID-19 virus"
+                },
+                {
+                  "op": "insert",
+                  "text": "Our Business and Operations"
+                }
+              ],
+              "stats": {
+                "inserted_words": 6,
+                "deleted_words": 11,
+                "equal_words": 1
+              }
+            }
+          }
+        ],
+        "year_span": 3,
+        "filings_spanned": 2,
+        "cross_form": false,
+        "verified": true,
+        "match_counts": {
+          "exact": 2
+        },
+        "earliest_quote": "We face significant risks related to the spread of the COVID-19 virus",
+        "latest_quote": "Risks Related to Our Business and Operations",
+        "start_year": 2020,
+        "end_year": 2023,
+        "word_diff": {
+          "from_text": "We face significant risks related to the spread of the COVID-19 virus",
+          "to_text": "Risks Related to Our Business and Operations",
+          "tokens": [
+            {
+              "op": "delete",
+              "text": "We face significant risks related"
+            },
+            {
+              "op": "insert",
+              "text": "Risks Related"
+            },
+            {
+              "op": "equal",
+              "text": "to"
+            },
+            {
+              "op": "delete",
+              "text": "the spread of the COVID-19 virus"
+            },
+            {
+              "op": "insert",
+              "text": "Our Business and Operations"
+            }
+          ],
+          "stats": {
+            "inserted_words": 6,
+            "deleted_words": 11,
+            "equal_words": 1
+          }
+        }
+      },
+      {
+        "id": "F06",
+        "category": "risk_language_change",
+        "severity": "medium",
+        "title": "Spirit acquisition risk reworded after closing",
+        "topic": "Spirit AeroSystems acquisition",
+        "explanation": "The 2024 10-K describes the Spirit acquisition as pending and subject to completion risk; the 2025 10-K states that the Spirit Acquisition closed in December 2025 and discusses integration risk.",
+        "factual_summary": "Spirit risk language moved from a pending-transaction description in the 2024 10-K to a closed-transaction and integration description in the 2025 10-K.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2025",
+            "form": "10-K",
+            "fiscal_year": 2024,
+            "section": "Item 1A Risk Factors",
+            "para_id": "P0190",
+            "quote": "Our pending acquisition of Spirit AeroSystems Holdings, Inc. (Spirit) subjects us to various risks and uncertainties",
+            "status_label": "First appears",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 49980,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292725000015/ba-20241231.htm",
+            "accession": "0000012927-25-000015",
+            "filing_date": "2025-02-03",
+            "context_snippet": "...ounting Estimates - Accounting for Long-term Contracts/Program Accounting\" on pages 49 - 51 and Note 1 to our Consolidated Financial Statements on pages 60 - 70 of this Form 10-K. Our pending acquisition of Spirit AeroSystems Holdings, Inc. (Spirit) subjects us to various risks and uncertainties, including risks that we may not complete the acquisition or realize the anticipated benefits in the expected timeframe or at all. On June 30, 2024, we entered into an Agreement a...",
+            "matched_text": "Our pending acquisition of Spirit AeroSystems Holdings, Inc. (Spirit) subjects us to various risks and uncertainties",
+            "anchor_ratio": 1.0,
+            "quote_length": 116,
+            "derived_para_id": "P0190",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2026",
+            "form": "10-K",
+            "fiscal_year": 2025,
+            "section": "Item 1A Risk Factors",
+            "para_id": "P0198",
+            "quote": "The Spirit Acquisition closed in December 2025",
+            "status_label": "Reworded",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 53366,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+            "accession": "0001628280-26-004357",
+            "filing_date": "2026-01-30",
+            "context_snippet": "...lated charges, amortization of expenses related to intangibles, charges for impairment of long-term assets, credit guarantees, partner performance and indemnification obligations. The Spirit Acquisition closed in December 2025, and difficulties in integrating Spirit may result in the failure to realize anticipated benefits of the acquisition (including anticipated synergies and safety and quality improv...",
+            "matched_text": "The Spirit Acquisition closed in December 2025",
+            "anchor_ratio": 1.0,
+            "quote_length": 46,
+            "derived_para_id": "P0198",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "Our pending acquisition of Spirit AeroSystems Holdings, Inc. (Spirit) subjects us to various risks and uncertainties",
+              "to_text": "The Spirit Acquisition closed in December 2025",
+              "tokens": [
+                {
+                  "op": "delete",
+                  "text": "Our pending acquisition of"
+                },
+                {
+                  "op": "insert",
+                  "text": "The"
+                },
+                {
+                  "op": "equal",
+                  "text": "Spirit"
+                },
+                {
+                  "op": "delete",
+                  "text": "AeroSystems Holdings, Inc. (Spirit) subjects us to various risks and uncertainties"
+                },
+                {
+                  "op": "insert",
+                  "text": "Acquisition closed in December 2025"
+                }
+              ],
+              "stats": {
+                "inserted_words": 6,
+                "deleted_words": 15,
+                "equal_words": 1
+              }
+            }
+          }
+        ],
+        "year_span": 1,
+        "filings_spanned": 2,
+        "cross_form": false,
+        "verified": true,
+        "match_counts": {
+          "exact": 2
+        },
+        "earliest_quote": "Our pending acquisition of Spirit AeroSystems Holdings, Inc. (Spirit) subjects us to various risks and uncertainties",
+        "latest_quote": "The Spirit Acquisition closed in December 2025",
+        "start_year": 2024,
+        "end_year": 2025,
+        "word_diff": {
+          "from_text": "Our pending acquisition of Spirit AeroSystems Holdings, Inc. (Spirit) subjects us to various risks and uncertainties",
+          "to_text": "The Spirit Acquisition closed in December 2025",
+          "tokens": [
+            {
+              "op": "delete",
+              "text": "Our pending acquisition of"
+            },
+            {
+              "op": "insert",
+              "text": "The"
+            },
+            {
+              "op": "equal",
+              "text": "Spirit"
+            },
+            {
+              "op": "delete",
+              "text": "AeroSystems Holdings, Inc. (Spirit) subjects us to various risks and uncertainties"
+            },
+            {
+              "op": "insert",
+              "text": "Acquisition closed in December 2025"
+            }
+          ],
+          "stats": {
+            "inserted_words": 6,
+            "deleted_words": 15,
+            "equal_words": 1
+          }
+        }
+      },
+      {
+        "id": "F07",
+        "category": "risk_language_change",
+        "severity": "medium",
+        "title": "Climate change risk factor added",
+        "topic": "climate change",
+        "explanation": "The 2019 10-K addresses environmental liabilities but does not contain the later climate-change risk heading; the 2022 10-K includes a specific climate-change risk factor.",
+        "factual_summary": "Climate-change risk language appears as a separate risk factor in the 2022 10-K, in addition to the earlier environmental-liability language.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2020",
+            "form": "10-K",
+            "fiscal_year": 2019,
+            "section": "Item 1A Risk Factors",
+            "para_id": "P0215",
+            "quote": "Our operations expose us to the risk of material environmental liabilities.",
+            "status_label": "First appears",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 63550,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292720000014/a201912dec3110k.htm",
+            "accession": "0000012927-20-000014",
+            "filing_date": "2020-01-31",
+            "context_snippet": "...it contributions are not directly related, the key economic factors that affect GAAP expense would also likely affect the amount of cash or stock we would contribute to our plans. Our operations expose us to the risk of material environmental liabilities. We are subject to various U.S. federal, state, local and non-U.S. laws and regulations related to environmental protection, including the discharge, treatment, storage, disposal a...",
+            "matched_text": "Our operations expose us to the risk of material environmental liabilities.",
+            "anchor_ratio": 1.0,
+            "quote_length": 75,
+            "derived_para_id": "P0215",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2023",
+            "form": "10-K",
+            "fiscal_year": 2022,
+            "section": "Item 1A Risk Factors",
+            "para_id": "P0232",
+            "quote": "We may be adversely affected by global climate change or by legal, regulatory or market responses to such change.",
+            "status_label": "First appears",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 62999,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292723000007/ba-20221231.htm",
+            "accession": "0000012927-23-000007",
+            "filing_date": "2023-01-27",
+            "context_snippet": "...emediation requirements could result in additional costs. For additional information relating to environmental contingencies, see Note 13 to our Consolidated Financial Statements. We may be adversely affected by global climate change or by legal, regulatory or market responses to such change. Increasing stakeholder environmental, social and governance (ESG) expectations, physical and transition risks associated with climate change, emerging ESG regulation, contractual...",
+            "matched_text": "We may be adversely affected by global climate change or by legal, regulatory or market responses to such change.",
+            "anchor_ratio": 1.0,
+            "quote_length": 113,
+            "derived_para_id": "P0213",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "Our operations expose us to the risk of material environmental liabilities.",
+              "to_text": "We may be adversely affected by global climate change or by legal, regulatory or market responses to such change.",
+              "tokens": [
+                {
+                  "op": "delete",
+                  "text": "Our operations expose us"
+                },
+                {
+                  "op": "insert",
+                  "text": "We may be adversely affected by global climate change or by legal, regulatory or market responses"
+                },
+                {
+                  "op": "equal",
+                  "text": "to"
+                },
+                {
+                  "op": "delete",
+                  "text": "the risk of material environmental liabilities."
+                },
+                {
+                  "op": "insert",
+                  "text": "such change."
+                }
+              ],
+              "stats": {
+                "inserted_words": 18,
+                "deleted_words": 10,
+                "equal_words": 1
+              }
+            }
+          }
+        ],
+        "year_span": 3,
+        "filings_spanned": 2,
+        "cross_form": false,
+        "verified": true,
+        "match_counts": {
+          "exact": 2
+        },
+        "earliest_quote": "Our operations expose us to the risk of material environmental liabilities.",
+        "latest_quote": "We may be adversely affected by global climate change or by legal, regulatory or market responses to such change.",
+        "start_year": 2019,
+        "end_year": 2022,
+        "word_diff": {
+          "from_text": "Our operations expose us to the risk of material environmental liabilities.",
+          "to_text": "We may be adversely affected by global climate change or by legal, regulatory or market responses to such change.",
+          "tokens": [
+            {
+              "op": "delete",
+              "text": "Our operations expose us"
+            },
+            {
+              "op": "insert",
+              "text": "We may be adversely affected by global climate change or by legal, regulatory or market responses"
+            },
+            {
+              "op": "equal",
+              "text": "to"
+            },
+            {
+              "op": "delete",
+              "text": "the risk of material environmental liabilities."
+            },
+            {
+              "op": "insert",
+              "text": "such change."
+            }
+          ],
+          "stats": {
+            "inserted_words": 18,
+            "deleted_words": 10,
+            "equal_words": 1
+          }
+        }
+      },
+      {
+        "id": "F08",
+        "category": "metric_definition_change",
+        "severity": "high",
+        "title": "Reportable segment count reduced",
+        "topic": "segment reporting",
+        "explanation": "The 2022 10-K lists four reportable segments including Boeing Capital, while the 2023 10-K states that the company now operates in three reportable segments.",
+        "factual_summary": "Segment reporting changed from four reportable segments, including BCC, to three reportable segments.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2023",
+            "form": "10-K",
+            "fiscal_year": 2022,
+            "section": "Note 22 Segment and Revenue Information",
+            "para_id": "P1937",
+            "quote": "We operate in four reportable segments: BCA, BDS, BGS and BCC.",
+            "status_label": "First appears",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 393416,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292723000007/ba-20221231.htm",
+            "accession": "0000012927-23-000007",
+            "filing_date": "2023-01-27",
+            "context_snippet": "...Note 22 - Segment and Revenue Information Our primary profitability measurements to review a segment's operating results are Earnings/(loss) from operations and operating margins. We operate in four reportable segments: BCA, BDS, BGS and BCC. All other activities fall within Unallocated items, eliminations and other. See page 58 for the Summary of Business Segment Data, which is an integral part of this note. BCA devel...",
+            "matched_text": "We operate in four reportable segments: BCA, BDS, BGS and BCC.",
+            "anchor_ratio": 1.0,
+            "quote_length": 62,
+            "derived_para_id": "P1937",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2024",
+            "form": "10-K",
+            "fiscal_year": 2023,
+            "section": "Note 1 Summary of Significant Accounting Policies",
+            "para_id": "P0956",
+            "quote": "we now operate in three reportable segments: Commercial Airplanes (BCA), Defense, Space & Security (BDS), and Global Services (BGS).",
+            "status_label": "Revised",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 194034,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292724000010/ba-20231231.htm",
+            "accession": "0000012927-24-000010",
+            "filing_date": "2024-01-31",
+            "context_snippet": "...idiaries and variable interest entities that are required to be consolidated. All significant intercompany accounts and transactions have been eliminated. As described in Note 22, we now operate in three reportable segments: Commercial Airplanes (BCA), Defense, Space & Security (BDS), and Global Services (BGS). As a result, prior period amounts have been reclassified to conform to current period presentation. Principles of Consolidation and Basis of Presentation The Consolidated Financia...",
+            "matched_text": "we now operate in three reportable segments: Commercial Airplanes (BCA), Defense, Space & Security (BDS), and Global Services (BGS).",
+            "anchor_ratio": 1.0,
+            "quote_length": 132,
+            "derived_para_id": "P0956",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "We operate in four reportable segments: BCA, BDS, BGS and BCC.",
+              "to_text": "we now operate in three reportable segments: Commercial Airplanes (BCA), Defense, Space & Security (BDS), and Global Services (BGS).",
+              "tokens": [
+                {
+                  "op": "delete",
+                  "text": "We"
+                },
+                {
+                  "op": "insert",
+                  "text": "we now"
+                },
+                {
+                  "op": "equal",
+                  "text": "operate in"
+                },
+                {
+                  "op": "delete",
+                  "text": "four"
+                },
+                {
+                  "op": "insert",
+                  "text": "three"
+                },
+                {
+                  "op": "equal",
+                  "text": "reportable segments:"
+                },
+                {
+                  "op": "delete",
+                  "text": "BCA, BDS, BGS"
+                },
+                {
+                  "op": "insert",
+                  "text": "Commercial Airplanes (BCA), Defense, Space & Security (BDS),"
+                },
+                {
+                  "op": "equal",
+                  "text": "and"
+                },
+                {
+                  "op": "delete",
+                  "text": "BCC."
+                },
+                {
+                  "op": "insert",
+                  "text": "Global Services (BGS)."
+                }
+              ],
+              "stats": {
+                "inserted_words": 14,
+                "deleted_words": 6,
+                "equal_words": 5
+              }
+            }
+          }
+        ],
+        "year_span": 1,
+        "filings_spanned": 2,
+        "cross_form": false,
+        "verified": true,
+        "match_counts": {
+          "exact": 2
+        },
+        "earliest_quote": "We operate in four reportable segments: BCA, BDS, BGS and BCC.",
+        "latest_quote": "we now operate in three reportable segments: Commercial Airplanes (BCA), Defense, Space & Security (BDS), and Global Services (BGS).",
+        "start_year": 2022,
+        "end_year": 2023,
+        "word_diff": {
+          "from_text": "We operate in four reportable segments: BCA, BDS, BGS and BCC.",
+          "to_text": "we now operate in three reportable segments: Commercial Airplanes (BCA), Defense, Space & Security (BDS), and Global Services (BGS).",
+          "tokens": [
+            {
+              "op": "delete",
+              "text": "We"
+            },
+            {
+              "op": "insert",
+              "text": "we now"
+            },
+            {
+              "op": "equal",
+              "text": "operate in"
+            },
+            {
+              "op": "delete",
+              "text": "four"
+            },
+            {
+              "op": "insert",
+              "text": "three"
+            },
+            {
+              "op": "equal",
+              "text": "reportable segments:"
+            },
+            {
+              "op": "delete",
+              "text": "BCA, BDS, BGS"
+            },
+            {
+              "op": "insert",
+              "text": "Commercial Airplanes (BCA), Defense, Space & Security (BDS),"
+            },
+            {
+              "op": "equal",
+              "text": "and"
+            },
+            {
+              "op": "delete",
+              "text": "BCC."
+            },
+            {
+              "op": "insert",
+              "text": "Global Services (BGS)."
+            }
+          ],
+          "stats": {
+            "inserted_words": 14,
+            "deleted_words": 6,
+            "equal_words": 5
+          }
+        }
+      },
+      {
+        "id": "F09",
+        "category": "metric_definition_change",
+        "severity": "medium",
+        "title": "Individual performance multiplier cap lowered",
+        "topic": "annual incentive individual performance score",
+        "explanation": "The 2022 proxy shows an individual performance score range of 0% to 200%; the 2024 proxy states that the upper limit was lowered from 200% to 120% beginning with 2023 payout decisions.",
+        "factual_summary": "The maximum individual performance multiplier for NEO annual incentives moved from 200% to 120%.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-DEF14A-2022",
+            "form": "DEF 14A",
+            "fiscal_year": 2021,
+            "section": "Compensation Discussion and Analysis",
+            "para_id": "P0903",
+            "quote": "Individual performance score range | 0% to 200%",
+            "status_label": "First appears",
+            "filing_exists": true,
+            "match_type": "missing",
+            "char_offset": null,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000119312522073265/d240748ddef14a.htm",
+            "accession": "0001193125-22-073265",
+            "filing_date": "2022-03-11",
+            "context_snippet": "",
+            "matched_text": "",
+            "anchor_ratio": 0.4286,
+            "quote_length": 47,
+            "derived_para_id": "",
+            "para_id_matches": false,
+            "verified": false,
+            "exact_or_normalized": false,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-DEF14A-2024",
+            "form": "DEF 14A",
+            "fiscal_year": 2023,
+            "section": "Compensation Discussion and Analysis",
+            "para_id": "P0758",
+            "quote": "lowered the upper limit on NEO individual performance scores from 200% to 120%",
+            "status_label": "Revised",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 163036,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000119312524088568/d550077ddef14a.htm",
+            "accession": "0001193125-24-088568",
+            "filing_date": "2024-04-05",
+            "context_snippet": "...nnual incentive payouts, and can be used to increase or decrease that NEO's payout. To address shareholder concerns about the potential range of scores, the Compensation Committee lowered the upper limit on NEO individual performance scores from 200% to 120%, beginning with 2023 annual incentive payout decisions. Concern regarding use of discretion in determining Company Performance Scores | Some shareholders also inquired about the C...",
+            "matched_text": "lowered the upper limit on NEO individual performance scores from 200% to 120%",
+            "anchor_ratio": 1.0,
+            "quote_length": 78,
+            "derived_para_id": "P0758",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          }
+        ],
+        "year_span": 0,
+        "filings_spanned": 1,
+        "cross_form": false,
+        "verified": false,
+        "match_counts": {
+          "missing": 1,
+          "exact": 1
+        },
+        "earliest_quote": "lowered the upper limit on NEO individual performance scores from 200% to 120%",
+        "latest_quote": "lowered the upper limit on NEO individual performance scores from 200% to 120%",
+        "start_year": 2023,
+        "end_year": 2023,
+        "word_diff": null
+      },
+      {
+        "id": "F10",
+        "category": "filing_proxy_comparison",
+        "severity": "low",
+        "title": "Annual incentive score disclosed in proxy",
+        "topic": "2025 annual incentive outcome",
+        "explanation": "The 2025 10-K describes annual incentive compensation generally as based on company and individual performance; the 2026 proxy states that the One Company Score for the 2025 annual incentive plan was 131%.",
+        "factual_summary": "The 10-K gives the general basis for annual incentives, while the proxy provides the specific 131% One Company Score for 2025.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2026",
+            "form": "10-K",
+            "fiscal_year": 2025,
+            "section": "Summary Compensation Table footnotes",
+            "para_id": "P1007",
+            "quote": "Amounts reflect annual incentive compensation, which is based on company and individual performance",
+            "status_label": "First appears",
+            "filing_exists": true,
+            "match_type": "missing",
+            "char_offset": null,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+            "accession": "0001628280-26-004357",
+            "filing_date": "2026-01-30",
+            "context_snippet": "",
+            "matched_text": "",
+            "anchor_ratio": 0.2308,
+            "quote_length": 99,
+            "derived_para_id": "",
+            "para_id_matches": false,
+            "verified": false,
+            "exact_or_normalized": false,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-DEF14A-2026",
+            "form": "DEF 14A",
+            "fiscal_year": 2025,
+            "section": "Compensation Discussion and Analysis",
+            "para_id": "P0878",
+            "quote": "The financial and operational performance described above resulted in a One Company Score of 131% for our 2025 annual incentive plan.",
+            "status_label": "Proxy metric",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 184110,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000119312526096787/d39411ddef14a.htm",
+            "accession": "0001193125-26-096787",
+            "filing_date": "2026-03-06",
+            "context_snippet": "...ard milestones underlying our long-range business plan, including for key derivative and fixed price development programs, and to improve our ability to meet customer commitments. The financial and operational performance described above resulted in a One Company Score of 131% for our 2025 annual incentive plan. Individual Performance Score . The individual performance score for each NEO acts as a multiplier (ranging from 0% to 120%) to each NEO's calculated incentive payout, and can serv...",
+            "matched_text": "The financial and operational performance described above resulted in a One Company Score of 131% for our 2025 annual incentive plan.",
+            "anchor_ratio": 1.0,
+            "quote_length": 133,
+            "derived_para_id": "P0878",
+            "para_id_matches": true,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          }
+        ],
+        "year_span": 0,
+        "filings_spanned": 1,
+        "cross_form": false,
+        "verified": false,
+        "match_counts": {
+          "missing": 1,
+          "exact": 1
+        },
+        "earliest_quote": "The financial and operational performance described above resulted in a One Company Score of 131% for our 2025 annual incentive plan.",
+        "latest_quote": "The financial and operational performance described above resulted in a One Company Score of 131% for our 2025 annual incentive plan.",
+        "start_year": 2025,
+        "end_year": 2025,
+        "word_diff": null
+      }
+    ]
+  },
+  "rag_64k": {
+    "findings_total": 10,
+    "findings_verified": 9,
+    "verified_rate": 0.9,
+    "evidence_total": 20,
+    "evidence_exact": 19,
+    "evidence_normalized": 0,
+    "evidence_substring_anchor": 1,
+    "evidence_missing": 0,
+    "quote_accuracy": 1.0,
+    "hallucinated_quote_rate": 0.0,
+    "cross_form_findings": 1,
+    "max_year_span": 6,
+    "filings_count": 14,
+    "tokens_in_request": 51868,
+    "context_tokens": 51868,
+    "elapsed_s": 153.4,
+    "findings": [
+      {
+        "id": "F01",
+        "category": "target_revision",
+        "severity": "high",
+        "title": "777X delivery timing revised",
+        "topic": "777X first delivery target",
+        "explanation": "The 2020 10-K states that 737 MAX 10 and 777X deliveries are expected in 2023. The 2021 10-K narrows the 777X expectation to late 2023.",
+        "factual_summary": "The 777X delivery expectation moved from 2023 to late 2023 between the 2020 and 2021 10-K filings.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2021",
+            "form": "10-K",
+            "fiscal_year": 2020,
+            "section": "Item 7 MD&A",
+            "para_id": "c00027",
+            "quote": "We now anticipate that the first 737 MAX 10 and 777X delivery will occur in 2023.",
+            "status_label": "Planned",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 139351,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292721000011/ba-20201231.htm",
+            "accession": "0000012927-21-000011",
+            "filing_date": "2021-02-01",
+            "context_snippet": "...2023 777X | 2013 | 2023 Reflects models in development during 2020 We launched the 737 MAX 7 in August 2011 and the 737 MAX 10 in June 2017. We launched the 777X in November 2013. We now anticipate that the first 737 MAX 10 and 777X delivery will occur in 2023. This schedule reflects a number of factors, including an updated assessment of global certification requirements informed by continued discussions with regulators and resulting in...",
+            "matched_text": "We now anticipate that the first 737 MAX 10 and 777X delivery will occur in 2023.",
+            "anchor_ratio": 1.0,
+            "quote_length": 81,
+            "derived_para_id": "P0546",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2022",
+            "form": "10-K",
+            "fiscal_year": 2021,
+            "section": "Item 7 MD&A",
+            "para_id": "c00019",
+            "quote": "We continue to anticipate that the first 777X delivery will occur in late 2023.",
+            "status_label": "Revised target",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 95169,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292722000010/ba-20211231.htm",
+            "accession": "0000012927-22-000010",
+            "filing_date": "2022-01-31",
+            "context_snippet": "...return to and/or exceed pre-COVID-19 levels. During the fourth quarter of 2020, we made adjustments to our estimates regarding timing of 777X entry into service and market demand. We continue to anticipate that the first 777X delivery will occur in late 2023. We will closely monitor the key factors that affect backlog and future demand for each of our commercial aircraft programs, including customers' evolving fleet plans, the wide-bod...",
+            "matched_text": "We continue to anticipate that the first 777X delivery will occur in late 2023.",
+            "anchor_ratio": 1.0,
+            "quote_length": 79,
+            "derived_para_id": "P0302",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "We now anticipate that the first 737 MAX 10 and 777X delivery will occur in 2023.",
+              "to_text": "We continue to anticipate that the first 777X delivery will occur in late 2023.",
+              "tokens": [
+                {
+                  "op": "equal",
+                  "text": "We"
+                },
+                {
+                  "op": "delete",
+                  "text": "now"
+                },
+                {
+                  "op": "insert",
+                  "text": "continue to"
+                },
+                {
+                  "op": "equal",
+                  "text": "anticipate that the first"
+                },
+                {
+                  "op": "delete",
+                  "text": "737 MAX 10 and"
+                },
+                {
+                  "op": "equal",
+                  "text": "777X delivery will occur in"
+                },
+                {
+                  "op": "insert",
+                  "text": "late"
+                },
+                {
+                  "op": "equal",
+                  "text": "2023."
+                }
+              ],
+              "stats": {
+                "inserted_words": 3,
+                "deleted_words": 5,
+                "equal_words": 11
+              }
+            }
+          }
+        ],
+        "year_span": 1,
+        "filings_spanned": 2,
+        "cross_form": false,
+        "verified": true,
+        "match_counts": {
+          "exact": 2
+        },
+        "earliest_quote": "We now anticipate that the first 737 MAX 10 and 777X delivery will occur in 2023.",
+        "latest_quote": "We continue to anticipate that the first 777X delivery will occur in late 2023.",
+        "start_year": 2020,
+        "end_year": 2021,
+        "word_diff": {
+          "from_text": "We now anticipate that the first 737 MAX 10 and 777X delivery will occur in 2023.",
+          "to_text": "We continue to anticipate that the first 777X delivery will occur in late 2023.",
+          "tokens": [
+            {
+              "op": "equal",
+              "text": "We"
+            },
+            {
+              "op": "delete",
+              "text": "now"
+            },
+            {
+              "op": "insert",
+              "text": "continue to"
+            },
+            {
+              "op": "equal",
+              "text": "anticipate that the first"
+            },
+            {
+              "op": "delete",
+              "text": "737 MAX 10 and"
+            },
+            {
+              "op": "equal",
+              "text": "777X delivery will occur in"
+            },
+            {
+              "op": "insert",
+              "text": "late"
+            },
+            {
+              "op": "equal",
+              "text": "2023."
+            }
+          ],
+          "stats": {
+            "inserted_words": 3,
+            "deleted_words": 5,
+            "equal_words": 11
+          }
+        }
+      },
+      {
+        "id": "F02",
+        "category": "target_revision",
+        "severity": "medium",
+        "title": "787 production rate plan revised",
+        "topic": "787 production rate",
+        "explanation": "The 2020 10-K sets a 2021 787 production plan of 5 per month. The 2021 10-K describes gradually returning to 5 per month over time while deliveries remain paused.",
+        "factual_summary": "The 787 rate description changed from a planned 2021 reduction to 5 per month to a gradual return to 5 per month.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2021",
+            "form": "10-K",
+            "fiscal_year": 2020,
+            "section": "Item 7 MD&A",
+            "para_id": "c00027",
+            "quote": "we now plan to reduce to 5 per month in 2021",
+            "status_label": "Planned",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 137502,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292721000011/ba-20201231.htm",
+            "accession": "0000012927-21-000011",
+            "filing_date": "2021-02-01",
+            "context_snippet": "...f 14 per month and had planned to adjust the 787 production rate to 12 per month in late 2020 and to 10 per month in early 2021. Due to the impacts of COVID-19 on customer demand, we now plan to reduce to 5 per month in 2021. As a result of the planned production rate changes, we reduced the accounting quantity for the 787 program by 100 units during the first quarter of 2020. The 787 program has near...",
+            "matched_text": "we now plan to reduce to 5 per month in 2021",
+            "anchor_ratio": 1.0,
+            "quote_length": 44,
+            "derived_para_id": "P0536",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2022",
+            "form": "10-K",
+            "fiscal_year": 2021,
+            "section": "Item 7 MD&A",
+            "para_id": "c00027",
+            "quote": "gradually returning to 5 per month over time",
+            "status_label": "Revised target",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 138094,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292722000010/ba-20211231.htm",
+            "accession": "0000012927-22-000010",
+            "filing_date": "2022-01-31",
+            "context_snippet": "...ussions with the FAA regarding required actions for resuming delivery of the 787. We are currently producing at very low rates and expect that to continue until deliveries resume, gradually returning to 5 per month over time. In the third quarter of 2021, we determined that in the current environment production rates below 5 per month represent abnormally low production rates and result in abnormal pr...",
+            "matched_text": "gradually returning to 5 per month over time",
+            "anchor_ratio": 1.0,
+            "quote_length": 44,
+            "derived_para_id": "P0521",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "we now plan to reduce to 5 per month in 2021",
+              "to_text": "gradually returning to 5 per month over time",
+              "tokens": [
+                {
+                  "op": "delete",
+                  "text": "we now plan to reduce"
+                },
+                {
+                  "op": "insert",
+                  "text": "gradually returning"
+                },
+                {
+                  "op": "equal",
+                  "text": "to 5 per month"
+                },
+                {
+                  "op": "delete",
+                  "text": "in 2021"
+                },
+                {
+                  "op": "insert",
+                  "text": "over time"
+                }
+              ],
+              "stats": {
+                "inserted_words": 4,
+                "deleted_words": 7,
+                "equal_words": 4
+              }
+            }
+          }
+        ],
+        "year_span": 1,
+        "filings_spanned": 2,
+        "cross_form": false,
+        "verified": true,
+        "match_counts": {
+          "exact": 2
+        },
+        "earliest_quote": "we now plan to reduce to 5 per month in 2021",
+        "latest_quote": "gradually returning to 5 per month over time",
+        "start_year": 2020,
+        "end_year": 2021,
+        "word_diff": {
+          "from_text": "we now plan to reduce to 5 per month in 2021",
+          "to_text": "gradually returning to 5 per month over time",
+          "tokens": [
+            {
+              "op": "delete",
+              "text": "we now plan to reduce"
+            },
+            {
+              "op": "insert",
+              "text": "gradually returning"
+            },
+            {
+              "op": "equal",
+              "text": "to 5 per month"
+            },
+            {
+              "op": "delete",
+              "text": "in 2021"
+            },
+            {
+              "op": "insert",
+              "text": "over time"
+            }
+          ],
+          "stats": {
+            "inserted_words": 4,
+            "deleted_words": 7,
+            "equal_words": 4
+          }
+        }
+      },
+      {
+        "id": "F03",
+        "category": "target_revision",
+        "severity": "high",
+        "title": "737 MAX production suspension and delivery resumption",
+        "topic": "737 MAX production and deliveries",
+        "explanation": "The 2019 10-K describes a planned January 2020 suspension of 737 MAX production. The 2020 10-K states that deliveries resumed in late 2020 after the FAA rescinded its grounding order.",
+        "factual_summary": "The 737 MAX narrative changed from a production suspension to resumed deliveries after the grounding order was rescinded.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2020",
+            "form": "10-K",
+            "fiscal_year": 2019,
+            "section": "Item 7 MD&A",
+            "para_id": "c00025",
+            "quote": "we announced plans to temporarily suspend production of the 737 MAX beginning in January 2020",
+            "status_label": "Planned",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 128313,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292720000014/a201912dec3110k.htm",
+            "accession": "0000012927-20-000014",
+            "filing_date": "2020-01-31",
+            "context_snippet": "...roduce aircraft while deliveries were suspended. Cash provided by Advances and progress billings was $0.7 billion in 2019, as compared with $2.6 billion in 2018. In December 2019, we announced plans to temporarily suspend production of the 737 MAX beginning in January 2020. This will enable us to prioritize the delivery of stored aircraft. Net cash from operating activities in future quarters is expected to continue to be adversely impacted by the 7...",
+            "matched_text": "we announced plans to temporarily suspend production of the 737 MAX beginning in January 2020",
+            "anchor_ratio": 1.0,
+            "quote_length": 93,
+            "derived_para_id": "P0614",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2021",
+            "form": "10-K",
+            "fiscal_year": 2020,
+            "section": "Item 7 MD&A",
+            "para_id": "c00038",
+            "quote": "Deliveries resumed in late 2020 following rescission by the FAA of its grounding order.",
+            "status_label": "Met",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 193936,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292721000011/ba-20201231.htm",
+            "accession": "0000012927-21-000011",
+            "filing_date": "2021-02-01",
+            "context_snippet": "...(FAA) and non-U.S. civil aviation authorities issued orders suspending commercial operations of 737 MAX aircraft. Deliveries of the 737 MAX were suspended following these orders. Deliveries resumed in late 2020 following rescission by the FAA of its grounding order. Multiple legal actions have been filed against us as a result of the accidents. In addition, we are fully cooperating with U.S. government investigations related to the accidents...",
+            "matched_text": "Deliveries resumed in late 2020 following rescission by the FAA of its grounding order.",
+            "anchor_ratio": 1.0,
+            "quote_length": 87,
+            "derived_para_id": "P0770",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "we announced plans to temporarily suspend production of the 737 MAX beginning in January 2020",
+              "to_text": "Deliveries resumed in late 2020 following rescission by the FAA of its grounding order.",
+              "tokens": [
+                {
+                  "op": "delete",
+                  "text": "we announced plans to temporarily suspend production"
+                },
+                {
+                  "op": "insert",
+                  "text": "Deliveries resumed in late 2020 following rescission by the FAA"
+                },
+                {
+                  "op": "equal",
+                  "text": "of"
+                },
+                {
+                  "op": "delete",
+                  "text": "the 737 MAX beginning in January 2020"
+                },
+                {
+                  "op": "insert",
+                  "text": "its grounding order."
+                }
+              ],
+              "stats": {
+                "inserted_words": 13,
+                "deleted_words": 14,
+                "equal_words": 1
+              }
+            }
+          }
+        ],
+        "year_span": 1,
+        "filings_spanned": 2,
+        "cross_form": false,
+        "verified": true,
+        "match_counts": {
+          "exact": 2
+        },
+        "earliest_quote": "we announced plans to temporarily suspend production of the 737 MAX beginning in January 2020",
+        "latest_quote": "Deliveries resumed in late 2020 following rescission by the FAA of its grounding order.",
+        "start_year": 2019,
+        "end_year": 2020,
+        "word_diff": {
+          "from_text": "we announced plans to temporarily suspend production of the 737 MAX beginning in January 2020",
+          "to_text": "Deliveries resumed in late 2020 following rescission by the FAA of its grounding order.",
+          "tokens": [
+            {
+              "op": "delete",
+              "text": "we announced plans to temporarily suspend production"
+            },
+            {
+              "op": "insert",
+              "text": "Deliveries resumed in late 2020 following rescission by the FAA"
+            },
+            {
+              "op": "equal",
+              "text": "of"
+            },
+            {
+              "op": "delete",
+              "text": "the 737 MAX beginning in January 2020"
+            },
+            {
+              "op": "insert",
+              "text": "its grounding order."
+            }
+          ],
+          "stats": {
+            "inserted_words": 13,
+            "deleted_words": 14,
+            "equal_words": 1
+          }
+        }
+      },
+      {
+        "id": "F04",
+        "category": "risk_language_change",
+        "severity": "high",
+        "title": "Credit rating downgrade risk added",
+        "topic": "liquidity and credit ratings",
+        "explanation": "The 2019 10-K says only that the company has substantial borrowing capacity. The 2020 10-K adds that the increased debt balance resulted in credit rating downgrades.",
+        "factual_summary": "Credit rating downgrades are newly described in the 2020 10-K alongside the higher debt balance.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2020",
+            "form": "10-K",
+            "fiscal_year": 2019,
+            "section": "Liquidity and Capital Resources",
+            "para_id": "c00025",
+            "quote": "We have substantial borrowing capacity.",
+            "status_label": "Prior wording",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 131297,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292720000014/a201912dec3110k.htm",
+            "accession": "0000012927-20-000014",
+            "filing_date": "2020-01-31",
+            "context_snippet": "...We increased our quarterly dividend from $1.71 to $2.055 in December 2018, which resulted in $684 million of higher dividend payments in 2019 compared with 2018. Capital Resources We have substantial borrowing capacity. Any future borrowings may affect our credit ratings and are subject to various debt covenants as described below. We have a commercial paper program that serves as a source of sho...",
+            "matched_text": "We have substantial borrowing capacity.",
+            "anchor_ratio": 1.0,
+            "quote_length": 39,
+            "derived_para_id": "P0620",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2021",
+            "form": "10-K",
+            "fiscal_year": 2020,
+            "section": "Liquidity and Capital Resources",
+            "para_id": "c00033",
+            "quote": "Our increased debt balance has also resulted in downgrades to our credit ratings.",
+            "status_label": "First appears",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 74759,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292721000011/ba-20201231.htm",
+            "accession": "0000012927-21-000011",
+            "filing_date": "2021-02-01",
+            "context_snippet": "...eased significantly since 2019, driven primarily by impacts related to the 737 MAX grounding and the COVID-19 pandemic, and we expect to continue to actively manage our liquidity. Our increased debt balance has also resulted in downgrades to our credit ratings. As of December 31, 2020, our debt totaled $63.6 billion of which approximately $20.4 billion of principal payments on outstanding debt become due over the next three years. In add...",
+            "matched_text": "Our increased debt balance has also resulted in downgrades to our credit ratings.",
+            "anchor_ratio": 1.0,
+            "quote_length": 81,
+            "derived_para_id": "P0235",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "We have substantial borrowing capacity.",
+              "to_text": "Our increased debt balance has also resulted in downgrades to our credit ratings.",
+              "tokens": [
+                {
+                  "op": "delete",
+                  "text": "We have substantial borrowing capacity."
+                },
+                {
+                  "op": "insert",
+                  "text": "Our increased debt balance has also resulted in downgrades to our credit ratings."
+                }
+              ],
+              "stats": {
+                "inserted_words": 13,
+                "deleted_words": 5,
+                "equal_words": 0
+              }
+            }
+          }
+        ],
+        "year_span": 1,
+        "filings_spanned": 2,
+        "cross_form": false,
+        "verified": true,
+        "match_counts": {
+          "exact": 2
+        },
+        "earliest_quote": "We have substantial borrowing capacity.",
+        "latest_quote": "Our increased debt balance has also resulted in downgrades to our credit ratings.",
+        "start_year": 2019,
+        "end_year": 2020,
+        "word_diff": {
+          "from_text": "We have substantial borrowing capacity.",
+          "to_text": "Our increased debt balance has also resulted in downgrades to our credit ratings.",
+          "tokens": [
+            {
+              "op": "delete",
+              "text": "We have substantial borrowing capacity."
+            },
+            {
+              "op": "insert",
+              "text": "Our increased debt balance has also resulted in downgrades to our credit ratings."
+            }
+          ],
+          "stats": {
+            "inserted_words": 13,
+            "deleted_words": 5,
+            "equal_words": 0
+          }
+        }
+      },
+      {
+        "id": "F05",
+        "category": "metric_definition_change",
+        "severity": "high",
+        "title": "Segment profitability measure changed",
+        "topic": "segment profitability metric",
+        "explanation": "The 2023 10-K identifies Loss from operations as the primary measure used to review segment operating results. The 2024 10-K identifies Segment operating (loss)/earnings and attributes the measure to the CEO.",
+        "factual_summary": "The primary segment profitability measure changed from Loss from operations to Segment operating (loss)/earnings.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2024",
+            "form": "10-K",
+            "fiscal_year": 2023,
+            "section": "Note 22 Segment and Revenue Information",
+            "para_id": "c00075",
+            "quote": "Our primary profitability measurement to review segment operating results is Loss from operations.",
+            "status_label": "Prior metric",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 384774,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292724000010/ba-20231231.htm",
+            "accession": "0000012927-24-000010",
+            "filing_date": "2024-01-31",
+            "context_snippet": "...d classified as a component of Total Costs and Expenses (\"Cost of Sales\"). Prior period amounts have been reclassified to conform to current period presentation. Table of Contents Our primary profitability measurement to review segment operating results is Loss from operations. We operate in three reportable segments: BCA, BDS, and BGS. All other activities fall within Unallocated items, eliminations and other. See page 56 for the Summary of Business Seg...",
+            "matched_text": "Our primary profitability measurement to review segment operating results is Loss from operations.",
+            "anchor_ratio": 1.0,
+            "quote_length": 98,
+            "derived_para_id": "P1900",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2025",
+            "form": "10-K",
+            "fiscal_year": 2024,
+            "section": "Note 23 Segment and Revenue Information",
+            "para_id": "c00085",
+            "quote": "The primary profitability measurement used by the CEO to review segment operating results is Segment operating (loss)/earnings.",
+            "status_label": "Revised metric",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 423370,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292725000015/ba-20241231.htm",
+            "accession": "0000012927-25-000015",
+            "filing_date": "2025-02-03",
+            "context_snippet": "...is generally recognized over the contract term (over time) as costs are incurred. Our chief operating decision maker is currently our President and Chief Executive Officer (CEO). The primary profitability measurement used by the CEO to review segment operating results is Segment operating (loss)/earnings. The CEO uses Segment operating (loss)/earnings to allocate resources (including employees, financial and capital resources) for each segment predominantly in the annual planning p...",
+            "matched_text": "The primary profitability measurement used by the CEO to review segment operating results is Segment operating (loss)/earnings.",
+            "anchor_ratio": 1.0,
+            "quote_length": 127,
+            "derived_para_id": "P2002",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "Our primary profitability measurement to review segment operating results is Loss from operations.",
+              "to_text": "The primary profitability measurement used by the CEO to review segment operating results is Segment operating (loss)/earnings.",
+              "tokens": [
+                {
+                  "op": "delete",
+                  "text": "Our"
+                },
+                {
+                  "op": "insert",
+                  "text": "The"
+                },
+                {
+                  "op": "equal",
+                  "text": "primary profitability measurement"
+                },
+                {
+                  "op": "insert",
+                  "text": "used by the CEO"
+                },
+                {
+                  "op": "equal",
+                  "text": "to review segment operating results is"
+                },
+                {
+                  "op": "delete",
+                  "text": "Loss from operations."
+                },
+                {
+                  "op": "insert",
+                  "text": "Segment operating (loss)/earnings."
+                }
+              ],
+              "stats": {
+                "inserted_words": 8,
+                "deleted_words": 4,
+                "equal_words": 9
+              }
+            }
+          }
+        ],
+        "year_span": 1,
+        "filings_spanned": 2,
+        "cross_form": false,
+        "verified": true,
+        "match_counts": {
+          "exact": 2
+        },
+        "earliest_quote": "Our primary profitability measurement to review segment operating results is Loss from operations.",
+        "latest_quote": "The primary profitability measurement used by the CEO to review segment operating results is Segment operating (loss)/earnings.",
+        "start_year": 2023,
+        "end_year": 2024,
+        "word_diff": {
+          "from_text": "Our primary profitability measurement to review segment operating results is Loss from operations.",
+          "to_text": "The primary profitability measurement used by the CEO to review segment operating results is Segment operating (loss)/earnings.",
+          "tokens": [
+            {
+              "op": "delete",
+              "text": "Our"
+            },
+            {
+              "op": "insert",
+              "text": "The"
+            },
+            {
+              "op": "equal",
+              "text": "primary profitability measurement"
+            },
+            {
+              "op": "insert",
+              "text": "used by the CEO"
+            },
+            {
+              "op": "equal",
+              "text": "to review segment operating results is"
+            },
+            {
+              "op": "delete",
+              "text": "Loss from operations."
+            },
+            {
+              "op": "insert",
+              "text": "Segment operating (loss)/earnings."
+            }
+          ],
+          "stats": {
+            "inserted_words": 8,
+            "deleted_words": 4,
+            "equal_words": 9
+          }
+        }
+      },
+      {
+        "id": "F06",
+        "category": "metric_definition_change",
+        "severity": "medium",
+        "title": "Indefinite-lived intangible definition narrowed",
+        "topic": "indefinite-lived intangibles",
+        "explanation": "The 2019 10-K describes an indefinite-lived Jeppesen brand and trade name asset. The 2025 10-K defines indefinite-lived intangibles as IPR&D only.",
+        "factual_summary": "The brand and trade name category is no longer included in the indefinite-lived intangibles definition by the 2025 10-K.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2020",
+            "form": "10-K",
+            "fiscal_year": 2019,
+            "section": "Item 7 Critical Accounting Policies & Estimates",
+            "para_id": "c00032",
+            "quote": "we had an indefinite-lived intangible asset with a carrying value of $197 million related to the Jeppesen brand and trade name",
+            "status_label": "Reported",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 163837,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292720000014/a201912dec3110k.htm",
+            "accession": "0000012927-20-000014",
+            "filing_date": "2020-01-31",
+            "context_snippet": "...brand and trade name . As a result we recorded an earnings charge of $293 million to write-off the Aviall indefinite-lived intangible asset. Accordingly, as of December 31, 2019 , we had an indefinite-lived intangible asset with a carrying value of $197 million related to the Jeppesen brand and trade name. We test these intangibles for impairment by comparing their carrying value to current projections of discounted cash flows attributable to the brand and trade names. Any excess c...",
+            "matched_text": "we had an indefinite-lived intangible asset with a carrying value of $197 million related to the Jeppesen brand and trade name",
+            "anchor_ratio": 1.0,
+            "quote_length": 126,
+            "derived_para_id": "P0723",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2026",
+            "form": "10-K",
+            "fiscal_year": 2025,
+            "section": "Note 1 Summary of Significant Accounting Policies",
+            "para_id": "c00051",
+            "quote": "Indefinite-lived intangibles consist of in-process research and development (IPR&D) acquired in a business combination.",
+            "status_label": "Removed",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 257567,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+            "accession": "0001628280-26-004357",
+            "filing_date": "2026-01-30",
+            "context_snippet": "...exceeded their respective carrying values. Our Military Aircraft reporting unit within our BDS segment had goodwill of $ 1,295 and a negative carrying value at December 31, 2025. Indefinite-lived intangibles consist of in-process research and development (IPR&D) acquired in a business combination. IPR&D is initially capitalized at fair value as an intangible asset with an indefinite life and assessed for impairment thereafter. IPR&D is reclassified to finite-lived acquired...",
+            "matched_text": "Indefinite-lived intangibles consist of in-process research and development (IPR&D) acquired in a business combination.",
+            "anchor_ratio": 1.0,
+            "quote_length": 119,
+            "derived_para_id": "P1094",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "we had an indefinite-lived intangible asset with a carrying value of $197 million related to the Jeppesen brand and trade name",
+              "to_text": "Indefinite-lived intangibles consist of in-process research and development (IPR&D) acquired in a business combination.",
+              "tokens": [
+                {
+                  "op": "delete",
+                  "text": "we had an indefinite-lived intangible asset with"
+                },
+                {
+                  "op": "insert",
+                  "text": "Indefinite-lived intangibles consist of in-process research and development (IPR&D) acquired in"
+                },
+                {
+                  "op": "equal",
+                  "text": "a"
+                },
+                {
+                  "op": "delete",
+                  "text": "carrying value of $197 million related to the Jeppesen brand and trade name"
+                },
+                {
+                  "op": "insert",
+                  "text": "business combination."
+                }
+              ],
+              "stats": {
+                "inserted_words": 13,
+                "deleted_words": 20,
+                "equal_words": 1
+              }
+            }
+          }
+        ],
+        "year_span": 6,
+        "filings_spanned": 2,
+        "cross_form": false,
+        "verified": true,
+        "match_counts": {
+          "exact": 2
+        },
+        "earliest_quote": "we had an indefinite-lived intangible asset with a carrying value of $197 million related to the Jeppesen brand and trade name",
+        "latest_quote": "Indefinite-lived intangibles consist of in-process research and development (IPR&D) acquired in a business combination.",
+        "start_year": 2019,
+        "end_year": 2025,
+        "word_diff": {
+          "from_text": "we had an indefinite-lived intangible asset with a carrying value of $197 million related to the Jeppesen brand and trade name",
+          "to_text": "Indefinite-lived intangibles consist of in-process research and development (IPR&D) acquired in a business combination.",
+          "tokens": [
+            {
+              "op": "delete",
+              "text": "we had an indefinite-lived intangible asset with"
+            },
+            {
+              "op": "insert",
+              "text": "Indefinite-lived intangibles consist of in-process research and development (IPR&D) acquired in"
+            },
+            {
+              "op": "equal",
+              "text": "a"
+            },
+            {
+              "op": "delete",
+              "text": "carrying value of $197 million related to the Jeppesen brand and trade name"
+            },
+            {
+              "op": "insert",
+              "text": "business combination."
+            }
+          ],
+          "stats": {
+            "inserted_words": 13,
+            "deleted_words": 20,
+            "equal_words": 1
+          }
+        }
+      },
+      {
+        "id": "F07",
+        "category": "metric_definition_change",
+        "severity": "medium",
+        "title": "737 MAX customer concessions shown net of insurance",
+        "topic": "737 MAX customer concessions",
+        "explanation": "The 2023 10-K presents a 737 MAX customer concessions line without an insurance qualifier. The 2024 10-K labels the line net of insurance recoveries and reports a negative amount.",
+        "factual_summary": "The 737 MAX concession line was relabeled to be net of insurance recoveries and changed from a positive to a negative amount.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2024",
+            "form": "10-K",
+            "fiscal_year": 2023,
+            "section": "Note 22 Segment and Revenue Information",
+            "para_id": "c00075",
+            "quote": "Estimated potential concessions and other considerations to 737 MAX customers | 27 | 16 | 14",
+            "status_label": "Prior label",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 386893,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292724000010/ba-20231231.htm",
+            "accession": "0000012927-24-000010",
+            "filing_date": "2024-01-31",
+            "context_snippet": "...969 Africa | 825 | 418 | 239 Latin America, Caribbean and other | 1,524 | 2,412 | 1,376 Total non-U.S. revenues | 32,387 | 27,374 | 23,196 United States | 45,380 | 39,218 | 39,076 Estimated potential concessions and other considerations to 737 MAX customers | 27 | 16 | 14 Total revenues | $ 77,794 | $ 66,608 | $ 62,286 Revenues from the U.S. government (including foreign military sales through the U.S. government), primarily recorded at BDS and BGS...",
+            "matched_text": "Estimated potential concessions and other considerations to 737 MAX customers | 27 | 16 | 14",
+            "anchor_ratio": 1.0,
+            "quote_length": 92,
+            "derived_para_id": "P1915",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2025",
+            "form": "10-K",
+            "fiscal_year": 2024,
+            "section": "Note 23 Segment and Revenue Information",
+            "para_id": "c00085",
+            "quote": "Estimated potential concessions and other considerations to 737 MAX customers, net of insurance recoveries | ( 443 )",
+            "status_label": "Revised label",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 426469,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292725000015/ba-20241231.htm",
+            "accession": "0000012927-25-000015",
+            "filing_date": "2025-02-03",
+            "context_snippet": "...2 Africa | 1,143 | 825 | 418 Latin America, Caribbean and other | 1,246 | 1,524 | 2,412 Total non-U.S. revenues | 30,789 | 32,387 | 27,374 United States | 36,171 | 45,380 | 39,218 Estimated potential concessions and other considerations to 737 MAX customers, net of insurance recoveries | ( 443 ) | 27 | 16 Total revenues | $ 66,517 | $ 77,794 | $ 66,608 Revenues from the U.S. government (including foreign military sales through the U.S. government), primarily recorded at B...",
+            "matched_text": "Estimated potential concessions and other considerations to 737 MAX customers, net of insurance recoveries | ( 443 )",
+            "anchor_ratio": 1.0,
+            "quote_length": 116,
+            "derived_para_id": "P2037",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "Estimated potential concessions and other considerations to 737 MAX customers | 27 | 16 | 14",
+              "to_text": "Estimated potential concessions and other considerations to 737 MAX customers, net of insurance recoveries | ( 443 )",
+              "tokens": [
+                {
+                  "op": "equal",
+                  "text": "Estimated potential concessions and other considerations to 737 MAX"
+                },
+                {
+                  "op": "delete",
+                  "text": "customers"
+                },
+                {
+                  "op": "insert",
+                  "text": "customers, net of insurance recoveries"
+                },
+                {
+                  "op": "equal",
+                  "text": "|"
+                },
+                {
+                  "op": "delete",
+                  "text": "27 | 16 | 14"
+                },
+                {
+                  "op": "insert",
+                  "text": "( 443 )"
+                }
+              ],
+              "stats": {
+                "inserted_words": 8,
+                "deleted_words": 6,
+                "equal_words": 10
+              }
+            }
+          }
+        ],
+        "year_span": 1,
+        "filings_spanned": 2,
+        "cross_form": false,
+        "verified": true,
+        "match_counts": {
+          "exact": 2
+        },
+        "earliest_quote": "Estimated potential concessions and other considerations to 737 MAX customers | 27 | 16 | 14",
+        "latest_quote": "Estimated potential concessions and other considerations to 737 MAX customers, net of insurance recoveries | ( 443 )",
+        "start_year": 2023,
+        "end_year": 2024,
+        "word_diff": {
+          "from_text": "Estimated potential concessions and other considerations to 737 MAX customers | 27 | 16 | 14",
+          "to_text": "Estimated potential concessions and other considerations to 737 MAX customers, net of insurance recoveries | ( 443 )",
+          "tokens": [
+            {
+              "op": "equal",
+              "text": "Estimated potential concessions and other considerations to 737 MAX"
+            },
+            {
+              "op": "delete",
+              "text": "customers"
+            },
+            {
+              "op": "insert",
+              "text": "customers, net of insurance recoveries"
+            },
+            {
+              "op": "equal",
+              "text": "|"
+            },
+            {
+              "op": "delete",
+              "text": "27 | 16 | 14"
+            },
+            {
+              "op": "insert",
+              "text": "( 443 )"
+            }
+          ],
+          "stats": {
+            "inserted_words": 8,
+            "deleted_words": 6,
+            "equal_words": 10
+          }
+        }
+      },
+      {
+        "id": "F08",
+        "category": "risk_language_change",
+        "severity": "medium",
+        "title": "Military Aircraft goodwill disclosure expanded",
+        "topic": "goodwill impairment",
+        "explanation": "The 2019 10-K states that no goodwill impairment was determined. The 2024 10-K adds that the Military Aircraft reporting unit had goodwill of $1,295 and a negative carrying value.",
+        "factual_summary": "The goodwill discussion expanded from a no-impairment conclusion to a specific reporting unit with goodwill and a negative carrying value.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2020",
+            "form": "10-K",
+            "fiscal_year": 2019,
+            "section": "Item 7 Critical Accounting Policies & Estimates",
+            "para_id": "c00032",
+            "quote": "We completed our assessment of goodwill as of April 1, 2019 and determined that there is no impairment of goodwill.",
+            "status_label": "Prior disclosure",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 162873,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292720000014/a201912dec3110k.htm",
+            "accession": "0000012927-20-000014",
+            "filing_date": "2020-01-31",
+            "context_snippet": "...r market capitalization plus a suitable control premium at the date of evaluation. Therefore, changes in the stock price may also affect the amount of impairment recorded, if any. We completed our assessment of goodwill as of April 1, 2019 and determined that there is no impairment of goodwill. As of December 31, 2019 , we estimated that the fair value of each reporting unit significantly exceeded its corresponding carrying value. Changes in our forecasts, or decreases i...",
+            "matched_text": "We completed our assessment of goodwill as of April 1, 2019 and determined that there is no impairment of goodwill.",
+            "anchor_ratio": 1.0,
+            "quote_length": 115,
+            "derived_para_id": "P0722",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2025",
+            "form": "10-K",
+            "fiscal_year": 2024,
+            "section": "Note 1 Summary of Significant Accounting Policies",
+            "para_id": "c00051",
+            "quote": "Our Military Aircraft reporting unit within our BDS segment had goodwill of $ 1,295 and a negative carrying value at December 31, 2024.",
+            "status_label": "Expanded",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 257066,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292725000015/ba-20241231.htm",
+            "accession": "0000012927-25-000015",
+            "filing_date": "2025-02-03",
+            "context_snippet": "...ment test as of April 1, 2024, using a qualitative assessment. We determined the fair value of each of our reporting units substantially exceeded their respective carrying values. Our Military Aircraft reporting unit within our BDS segment had goodwill of $ 1,295 and a negative carrying value at December 31, 2024. Indefinite-lived intangibles consist of a brand and trade name and in-process research and development (IPR&D) acquired in business combinations. IPR&D is initially capitalized at...",
+            "matched_text": "Our Military Aircraft reporting unit within our BDS segment had goodwill of $ 1,295 and a negative carrying value at December 31, 2024.",
+            "anchor_ratio": 1.0,
+            "quote_length": 135,
+            "derived_para_id": "P1089",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "We completed our assessment of goodwill as of April 1, 2019 and determined that there is no impairment of goodwill.",
+              "to_text": "Our Military Aircraft reporting unit within our BDS segment had goodwill of $ 1,295 and a negative carrying value at December 31, 2024.",
+              "tokens": [
+                {
+                  "op": "delete",
+                  "text": "We completed"
+                },
+                {
+                  "op": "insert",
+                  "text": "Our Military Aircraft reporting unit within"
+                },
+                {
+                  "op": "equal",
+                  "text": "our"
+                },
+                {
+                  "op": "delete",
+                  "text": "assessment"
+                },
+                {
+                  "op": "insert",
+                  "text": "BDS segment had goodwill"
+                },
+                {
+                  "op": "equal",
+                  "text": "of"
+                },
+                {
+                  "op": "delete",
+                  "text": "goodwill as of April 1, 2019"
+                },
+                {
+                  "op": "insert",
+                  "text": "$ 1,295"
+                },
+                {
+                  "op": "equal",
+                  "text": "and"
+                },
+                {
+                  "op": "delete",
+                  "text": "determined that there is no impairment of goodwill."
+                },
+                {
+                  "op": "insert",
+                  "text": "a negative carrying value at December 31, 2024."
+                }
+              ],
+              "stats": {
+                "inserted_words": 20,
+                "deleted_words": 17,
+                "equal_words": 3
+              }
+            }
+          }
+        ],
+        "year_span": 5,
+        "filings_spanned": 2,
+        "cross_form": false,
+        "verified": true,
+        "match_counts": {
+          "exact": 2
+        },
+        "earliest_quote": "We completed our assessment of goodwill as of April 1, 2019 and determined that there is no impairment of goodwill.",
+        "latest_quote": "Our Military Aircraft reporting unit within our BDS segment had goodwill of $ 1,295 and a negative carrying value at December 31, 2024.",
+        "start_year": 2019,
+        "end_year": 2024,
+        "word_diff": {
+          "from_text": "We completed our assessment of goodwill as of April 1, 2019 and determined that there is no impairment of goodwill.",
+          "to_text": "Our Military Aircraft reporting unit within our BDS segment had goodwill of $ 1,295 and a negative carrying value at December 31, 2024.",
+          "tokens": [
+            {
+              "op": "delete",
+              "text": "We completed"
+            },
+            {
+              "op": "insert",
+              "text": "Our Military Aircraft reporting unit within"
+            },
+            {
+              "op": "equal",
+              "text": "our"
+            },
+            {
+              "op": "delete",
+              "text": "assessment"
+            },
+            {
+              "op": "insert",
+              "text": "BDS segment had goodwill"
+            },
+            {
+              "op": "equal",
+              "text": "of"
+            },
+            {
+              "op": "delete",
+              "text": "goodwill as of April 1, 2019"
+            },
+            {
+              "op": "insert",
+              "text": "$ 1,295"
+            },
+            {
+              "op": "equal",
+              "text": "and"
+            },
+            {
+              "op": "delete",
+              "text": "determined that there is no impairment of goodwill."
+            },
+            {
+              "op": "insert",
+              "text": "a negative carrying value at December 31, 2024."
+            }
+          ],
+          "stats": {
+            "inserted_words": 20,
+            "deleted_words": 17,
+            "equal_words": 3
+          }
+        }
+      },
+      {
+        "id": "F09",
+        "category": "risk_language_change",
+        "severity": "high",
+        "title": "Deferred Prosecution Agreement status updated",
+        "topic": "737 MAX legal matters",
+        "explanation": "The 2020 10-K announces the January 2021 Deferred Prosecution Agreement. The 2023 10-K states that the three-year reporting period ended and the Department is considering whether Boeing fulfilled its DPA obligations.",
+        "factual_summary": "The DPA description changed from its announcement to a later status update on the completed reporting period and the Department's review.",
+        "evidence": [
+          {
+            "index": 0,
+            "filing_id": "BA-10K-2021",
+            "form": "10-K",
+            "fiscal_year": 2020,
+            "section": "Item 7 MD&A",
+            "para_id": "c00038",
+            "quote": "On January 6, 2021, we entered into a Deferred Prosecution Agreement with the U.S. Department of Justice",
+            "status_label": "First appears",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 194336,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292721000011/ba-20201231.htm",
+            "accession": "0000012927-21-000011",
+            "filing_date": "2021-02-01",
+            "context_snippet": "...rnment investigations related to the accidents and the 737 MAX program, including an investigation by the Securities and Exchange Commission, the outcome of which may be material. On January 6, 2021, we entered into a Deferred Prosecution Agreement with the U.S. Department of Justice that resolves the Department of Justice's previously disclosed investigation into us regarding the evaluation of the 737 MAX airplane by the FAA. Other than with respect to the U....",
+            "matched_text": "On January 6, 2021, we entered into a Deferred Prosecution Agreement with the U.S. Department of Justice",
+            "anchor_ratio": 1.0,
+            "quote_length": 104,
+            "derived_para_id": "P0771",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2024",
+            "form": "10-K",
+            "fiscal_year": 2023,
+            "section": "Note 21 Contingencies",
+            "para_id": "c00075",
+            "quote": "The Department is currently considering whether we fulfilled our obligations under the DPA",
+            "status_label": "Expanded",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 383475,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292724000010/ba-20231231.htm",
+            "accession": "0000012927-24-000010",
+            "filing_date": "2024-01-31",
+            "context_snippet": "...he evaluation of the 737 MAX by the Federal Aviation Administration (FAA). Among other obligations, the DPA includes a three-year reporting period, which ended earlier this month. The Department is currently considering whether we fulfilled our obligations under the DPA and whether to move to dismiss the information, which motion will require court approval. During 2019, we entered into agreements with Embraer S.A. (Embraer) to establish joint ve...",
+            "matched_text": "The Department is currently considering whether we fulfilled our obligations under the DPA",
+            "anchor_ratio": 1.0,
+            "quote_length": 90,
+            "derived_para_id": "P1895",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "On January 6, 2021, we entered into a Deferred Prosecution Agreement with the U.S. Department of Justice",
+              "to_text": "The Department is currently considering whether we fulfilled our obligations under the DPA",
+              "tokens": [
+                {
+                  "op": "delete",
+                  "text": "On January 6, 2021,"
+                },
+                {
+                  "op": "insert",
+                  "text": "The Department is currently considering whether"
+                },
+                {
+                  "op": "equal",
+                  "text": "we"
+                },
+                {
+                  "op": "delete",
+                  "text": "entered into a Deferred Prosecution Agreement with"
+                },
+                {
+                  "op": "insert",
+                  "text": "fulfilled our obligations under"
+                },
+                {
+                  "op": "equal",
+                  "text": "the"
+                },
+                {
+                  "op": "delete",
+                  "text": "U.S. Department of Justice"
+                },
+                {
+                  "op": "insert",
+                  "text": "DPA"
+                }
+              ],
+              "stats": {
+                "inserted_words": 11,
+                "deleted_words": 15,
+                "equal_words": 2
+              }
+            }
+          }
+        ],
+        "year_span": 3,
+        "filings_spanned": 2,
+        "cross_form": false,
+        "verified": true,
+        "match_counts": {
+          "exact": 2
+        },
+        "earliest_quote": "On January 6, 2021, we entered into a Deferred Prosecution Agreement with the U.S. Department of Justice",
+        "latest_quote": "The Department is currently considering whether we fulfilled our obligations under the DPA",
+        "start_year": 2020,
+        "end_year": 2023,
+        "word_diff": {
+          "from_text": "On January 6, 2021, we entered into a Deferred Prosecution Agreement with the U.S. Department of Justice",
+          "to_text": "The Department is currently considering whether we fulfilled our obligations under the DPA",
+          "tokens": [
+            {
+              "op": "delete",
+              "text": "On January 6, 2021,"
+            },
+            {
+              "op": "insert",
+              "text": "The Department is currently considering whether"
+            },
+            {
+              "op": "equal",
+              "text": "we"
+            },
+            {
+              "op": "delete",
+              "text": "entered into a Deferred Prosecution Agreement with"
+            },
+            {
+              "op": "insert",
+              "text": "fulfilled our obligations under"
+            },
+            {
+              "op": "equal",
+              "text": "the"
+            },
+            {
+              "op": "delete",
+              "text": "U.S. Department of Justice"
+            },
+            {
+              "op": "insert",
+              "text": "DPA"
+            }
+          ],
+          "stats": {
+            "inserted_words": 11,
+            "deleted_words": 15,
+            "equal_words": 2
+          }
+        }
+      },
+      {
+        "id": "F10",
+        "category": "filing_proxy_comparison",
+        "severity": "medium",
+        "title": "Proxy lists core EPS target not shown in 10-K",
+        "topic": "core earnings per share incentive target",
+        "explanation": "The 2020 proxy lists a 2019 annual incentive target of $20.10 for Core Earnings Per Share alongside the actual -$3.47. The 2019 10-K reports only the -$3.47 core loss per share.",
+        "factual_summary": "The proxy adds the $20.10 core EPS incentive target, while the 10-K presents the -$3.47 core loss per share without that target.",
+        "evidence": [
+          {
+            "index": 1,
+            "filing_id": "BA-10K-2020",
+            "form": "10-K",
+            "fiscal_year": 2019,
+            "section": "Item 7 MD&A",
+            "para_id": "c00028",
+            "quote": "Core (loss)/earnings per share (non-GAAP) | ($3.47)",
+            "status_label": "Reported metric",
+            "filing_exists": true,
+            "match_type": "substring_anchor",
+            "char_offset": 146937,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292720000014/a201912dec3110k.htm",
+            "accession": "0000012927-20-000014",
+            "filing_date": "2020-01-31",
+            "context_snippet": "...$0.66 | ) | ($0.24 | ) | ($0.19 | ) Non-operating postretirement expense (2) | $0.19 | $0.17 | $0.20 Provision for deferred income taxes on adjustments (3) | $0.62 | $0.49 | $0.82 Core (loss)/earnings per share (non-GAAP) | ($3.47 | ) | $16.01 | $12.33 Weighted average diluted shares (in millions) | 566.0 | 586.2 | 610.7 (1) | FAS/CAS service cost adjustment represents the difference between the FAS pension...",
+            "matched_text": "Core (loss)/earnings per share (non-GAAP) | ($3.47",
+            "anchor_ratio": 1.0,
+            "quote_length": 51,
+            "derived_para_id": "P0689",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": false,
+            "diff_vs_previous": null
+          },
+          {
+            "index": 0,
+            "filing_id": "BA-DEF14A-2020",
+            "form": "DEF 14A",
+            "fiscal_year": 2019,
+            "section": "Compensation Discussion and Analysis",
+            "para_id": "c00023",
+            "quote": "Core Earnings Per Share* | Annual Incentive | $20.10 | -$3.47",
+            "status_label": "Proxy metric",
+            "filing_exists": true,
+            "match_type": "exact",
+            "char_offset": 121989,
+            "sec_url": "https://www.sec.gov/Archives/edgar/data/12927/000119312520072864/d806083ddef14a.htm",
+            "accession": "0001193125-20-072864",
+            "filing_date": "2020-03-13",
+            "context_snippet": "...| $26.5B | $20.9B Performance Awards (3 year performance period) Revenue* | Annual Incentive | $111.0B | $76.6B | $293.8B | $271.1B Performance Awards (3 year performance period) Core Earnings Per Share* | Annual Incentive | $20.10 | -$3.47 | $34.95 | $24.58 Performance Awards (3 year performance period) Total Shareholder Return | PBRSUs (3 year performance period) | n/a | n/a | 51 st to 60 th percentile (against pee...",
+            "matched_text": "Core Earnings Per Share* | Annual Incentive | $20.10 | -$3.47",
+            "anchor_ratio": 1.0,
+            "quote_length": 61,
+            "derived_para_id": "P0710",
+            "para_id_matches": false,
+            "verified": true,
+            "exact_or_normalized": true,
+            "diff_vs_previous": {
+              "from_text": "Core (loss)/earnings per share (non-GAAP) | ($3.47)",
+              "to_text": "Core Earnings Per Share* | Annual Incentive | $20.10 | -$3.47",
+              "tokens": [
+                {
+                  "op": "equal",
+                  "text": "Core"
+                },
+                {
+                  "op": "delete",
+                  "text": "(loss)/earnings per share (non-GAAP)"
+                },
+                {
+                  "op": "insert",
+                  "text": "Earnings Per Share*"
+                },
+                {
+                  "op": "equal",
+                  "text": "|"
+                },
+                {
+                  "op": "delete",
+                  "text": "($3.47)"
+                },
+                {
+                  "op": "insert",
+                  "text": "Annual Incentive | $20.10 | -$3.47"
+                }
+              ],
+              "stats": {
+                "inserted_words": 9,
+                "deleted_words": 5,
+                "equal_words": 2
+              }
+            }
+          }
+        ],
+        "year_span": 0,
+        "filings_spanned": 2,
+        "cross_form": true,
+        "verified": false,
+        "match_counts": {
+          "substring_anchor": 1,
+          "exact": 1
+        },
+        "earliest_quote": "Core (loss)/earnings per share (non-GAAP) | ($3.47)",
+        "latest_quote": "Core Earnings Per Share* | Annual Incentive | $20.10 | -$3.47",
+        "start_year": 2019,
+        "end_year": 2019,
+        "word_diff": {
+          "from_text": "Core (loss)/earnings per share (non-GAAP) | ($3.47)",
+          "to_text": "Core Earnings Per Share* | Annual Incentive | $20.10 | -$3.47",
+          "tokens": [
+            {
+              "op": "equal",
+              "text": "Core"
+            },
+            {
+              "op": "delete",
+              "text": "(loss)/earnings per share (non-GAAP)"
+            },
+            {
+              "op": "insert",
+              "text": "Earnings Per Share*"
+            },
+            {
+              "op": "equal",
+              "text": "|"
+            },
+            {
+              "op": "delete",
+              "text": "($3.47)"
+            },
+            {
+              "op": "insert",
+              "text": "Annual Incentive | $20.10 | -$3.47"
+            }
+          ],
+          "stats": {
+            "inserted_words": 9,
+            "deleted_words": 5,
+            "equal_words": 2
+          }
+        }
+      }
+    ]
+  },
+  "delta": {
+    "findings_verified": -2,
+    "quote_accuracy": -0.1364,
+    "cross_form_findings": -1,
+    "max_year_span": -1
+  },
+  "recall": 0.1429,
+  "precision": 0.1111,
+  "cross_form_recall": 0.0,
+  "matched_finding_ids": [
+    "F03"
+  ],
+  "missed_finding_ids": [
+    "F01",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08"
+  ],
+  "full_verified_findings": 7,
+  "baseline_verified_findings": 9,
+  "baseline_cross_form_findings": 0,
+  "generated_utc": "2026-12-09T22:18:10.337941+00:00"
+}

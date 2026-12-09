@@ -1,0 +1,326 @@
+{
+  "company_arc": {
+    "company": "The Boeing Company",
+    "ticker": "BA",
+    "years_covered": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "executive_summary": "Across the archive, Boeing's text shifts from the 737 MAX grounding and COVID-19 period toward 787, 777X and Spirit-related matters. Several program targets and accounting quantities are revised in later filings, and dedicated COVID-19 risk-factor language present in the 2020 10-K no longer appears in later 10-Ks. Segment reporting moves from four reportable segments to three, and proxy disclosures show changes to the individual performance multiplier and to how annual incentive outcomes are described."
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "category": "target_revision",
+      "severity": "high",
+      "title": "737 production rate targets changed",
+      "topic": "737 production rate",
+      "explanation": "The 2022 10-K reports a 737 rate of 31 per month, the 2023 10-K reports 38 per month, and the 2025 10-K states a plan to reach 47 per month in 2026.",
+      "evidence": [
+        {
+          "filing_id": "BA-10K-2023",
+          "form": "10-K",
+          "fiscal_year": 2022,
+          "section": "Item 7 MD&A - Commercial Airplanes",
+          "para_id": "P0470",
+          "quote": "We increased the production rate to 31 per month in 2022",
+          "status_label": "Revised target"
+        },
+        {
+          "filing_id": "BA-10K-2024",
+          "form": "10-K",
+          "fiscal_year": 2023,
+          "section": "Item 7 MD&A - Commercial Airplanes",
+          "para_id": "P0486",
+          "quote": "We are currently producing at a rate of 38 per month.",
+          "status_label": "Revised target"
+        },
+        {
+          "filing_id": "BA-10K-2026",
+          "form": "10-K",
+          "fiscal_year": 2025,
+          "section": "Item 1A Risk Factors",
+          "para_id": "P0150",
+          "quote": "increasing the 737 production rate to 47 per month in 2026",
+          "status_label": "Revised target"
+        }
+      ],
+      "factual_summary": "The stated 737 production rate rose from 31 per month for 2022 to 38 per month for 2023, with a 2026 target of 47 per month stated in the 2025 10-K."
+    },
+    {
+      "id": "F02",
+      "category": "target_revision",
+      "severity": "high",
+      "title": "777X first delivery date moved",
+      "topic": "777X entry into service",
+      "explanation": "The 2021 10-K says the 777X-9 first delivery was expected in 2025, the 2024 10-K says it was delayed to 2026, and the 2025 10-K says 2027.",
+      "evidence": [
+        {
+          "filing_id": "BA-10K-2022",
+          "form": "10-K",
+          "fiscal_year": 2021,
+          "section": "Item 7 MD&A - 777 and 777X Programs",
+          "para_id": "P0479",
+          "quote": "revised the estimated first delivery date of the 777X-9, previously expected in late 2023, and now expect it will occur in 2025",
+          "status_label": "Revised target"
+        },
+        {
+          "filing_id": "BA-10K-2025",
+          "form": "10-K",
+          "fiscal_year": 2024,
+          "section": "Item 7 MD&A - 777 and 777X Programs",
+          "para_id": "P0525",
+          "quote": "the anticipated first delivery of the 777-9 was delayed to 2026",
+          "status_label": "Revised target"
+        },
+        {
+          "filing_id": "BA-10K-2026",
+          "form": "10-K",
+          "fiscal_year": 2025,
+          "section": "Item 7 MD&A - 777 and 777X Programs",
+          "para_id": "P0531",
+          "quote": "We continue to expect first delivery of the 777-9 to occur in 2027.",
+          "status_label": "Revised target"
+        }
+      ],
+      "factual_summary": "The expected first 777X-9 delivery moved from 2025 in the 2021 10-K to 2026 in the 2024 10-K and to 2027 in the 2025 10-K."
+    },
+    {
+      "id": "F03",
+      "category": "target_revision",
+      "severity": "medium",
+      "title": "787 production rate plan reversed",
+      "topic": "787 production rate",
+      "explanation": "The 2020 10-K states a plan to reduce the 787 rate to 5 per month in 2021, while the 2025 10-K reports that the rate rose from five to seven per month in 2025.",
+      "evidence": [
+        {
+          "filing_id": "BA-10K-2021",
+          "form": "10-K",
+          "fiscal_year": 2020,
+          "section": "Item 7 MD&A - 787 Program",
+          "para_id": "P0536",
+          "quote": "we now plan to reduce to 5 per month in 2021",
+          "status_label": "Revised target"
+        },
+        {
+          "filing_id": "BA-10K-2026",
+          "form": "10-K",
+          "fiscal_year": 2025,
+          "section": "Item 7 MD&A - 787 Program",
+          "para_id": "P0533",
+          "quote": "we increased the production rate from five to seven per month",
+          "status_label": "Revised target"
+        }
+      ],
+      "factual_summary": "A planned 787 reduction to 5 per month in 2021 is followed by a reported increase from five to seven per month in 2025."
+    },
+    {
+      "id": "F04",
+      "category": "metric_definition_change",
+      "severity": "medium",
+      "title": "737 accounting quantity reduced then raised",
+      "topic": "737 program accounting quantity",
+      "explanation": "The 2020 10-K reports a reduction in the 737 program accounting quantity from 10,400 to 10,000, while the 2025 10-K reports an increase of 800 units during 2025.",
+      "evidence": [
+        {
+          "filing_id": "BA-10K-2021",
+          "form": "10-K",
+          "fiscal_year": 2020,
+          "section": "Item 7 MD&A - 737 Program",
+          "para_id": "P0526",
+          "quote": "We reduced the program accounting quantity from 10,400 at December 31, 2019 to 10,000 at March 31, 2020.",
+          "status_label": "Revised"
+        },
+        {
+          "filing_id": "BA-10K-2026",
+          "form": "10-K",
+          "fiscal_year": 2025,
+          "section": "Item 7 MD&A - 737 Program",
+          "para_id": "P0521",
+          "quote": "We increased the accounting quantity by 800 units during the year ended December 31, 2025",
+          "status_label": "Revised"
+        }
+      ],
+      "factual_summary": "The 737 accounting quantity was cut to 10,000 in 2020 and later increased by 800 units in 2025."
+    },
+    {
+      "id": "F05",
+      "category": "risk_language_change",
+      "severity": "medium",
+      "title": "Dedicated COVID-19 risk section removed",
+      "topic": "COVID-19 risk factors",
+      "explanation": "The 2020 10-K contains a section headed 'Risks Related to COVID-19' with pandemic-specific risk language; later 10-Ks proceed under 'Risks Related to Our Business and Operations' instead.",
+      "evidence": [
+        {
+          "filing_id": "BA-10K-2021",
+          "form": "10-K",
+          "fiscal_year": 2020,
+          "section": "Item 1A Risk Factors",
+          "para_id": "P0137",
+          "quote": "We face significant risks related to the spread of the COVID-19 virus",
+          "status_label": "First appears"
+        },
+        {
+          "filing_id": "BA-10K-2024",
+          "form": "10-K",
+          "fiscal_year": 2023,
+          "section": "Item 1A Risk Factors",
+          "para_id": "P0134",
+          "quote": "Risks Related to Our Business and Operations",
+          "status_label": "Removed"
+        }
+      ],
+      "factual_summary": "The COVID-19-specific risk heading and related framing in the 2020 10-K are absent from the later 10-K section structure."
+    },
+    {
+      "id": "F06",
+      "category": "risk_language_change",
+      "severity": "medium",
+      "title": "Spirit acquisition risk reworded after closing",
+      "topic": "Spirit AeroSystems acquisition",
+      "explanation": "The 2024 10-K describes the Spirit acquisition as pending and subject to completion risk; the 2025 10-K states that the Spirit Acquisition closed in December 2025 and discusses integration risk.",
+      "evidence": [
+        {
+          "filing_id": "BA-10K-2025",
+          "form": "10-K",
+          "fiscal_year": 2024,
+          "section": "Item 1A Risk Factors",
+          "para_id": "P0190",
+          "quote": "Our pending acquisition of Spirit AeroSystems Holdings, Inc. (Spirit) subjects us to various risks and uncertainties",
+          "status_label": "First appears"
+        },
+        {
+          "filing_id": "BA-10K-2026",
+          "form": "10-K",
+          "fiscal_year": 2025,
+          "section": "Item 1A Risk Factors",
+          "para_id": "P0198",
+          "quote": "The Spirit Acquisition closed in December 2025",
+          "status_label": "Reworded"
+        }
+      ],
+      "factual_summary": "Spirit risk language moved from a pending-transaction description in the 2024 10-K to a closed-transaction and integration description in the 2025 10-K."
+    },
+    {
+      "id": "F07",
+      "category": "risk_language_change",
+      "severity": "medium",
+      "title": "Climate change risk factor added",
+      "topic": "climate change",
+      "explanation": "The 2019 10-K addresses environmental liabilities but does not contain the later climate-change risk heading; the 2022 10-K includes a specific climate-change risk factor.",
+      "evidence": [
+        {
+          "filing_id": "BA-10K-2020",
+          "form": "10-K",
+          "fiscal_year": 2019,
+          "section": "Item 1A Risk Factors",
+          "para_id": "P0215",
+          "quote": "Our operations expose us to the risk of material environmental liabilities.",
+          "status_label": "First appears"
+        },
+        {
+          "filing_id": "BA-10K-2023",
+          "form": "10-K",
+          "fiscal_year": 2022,
+          "section": "Item 1A Risk Factors",
+          "para_id": "P0232",
+          "quote": "We may be adversely affected by global climate change or by legal, regulatory or market responses to such change.",
+          "status_label": "First appears"
+        }
+      ],
+      "factual_summary": "Climate-change risk language appears as a separate risk factor in the 2022 10-K, in addition to the earlier environmental-liability language."
+    },
+    {
+      "id": "F08",
+      "category": "metric_definition_change",
+      "severity": "high",
+      "title": "Reportable segment count reduced",
+      "topic": "segment reporting",
+      "explanation": "The 2022 10-K lists four reportable segments including Boeing Capital, while the 2023 10-K states that the company now operates in three reportable segments.",
+      "evidence": [
+        {
+          "filing_id": "BA-10K-2023",
+          "form": "10-K",
+          "fiscal_year": 2022,
+          "section": "Note 22 Segment and Revenue Information",
+          "para_id": "P1937",
+          "quote": "We operate in four reportable segments: BCA, BDS, BGS and BCC.",
+          "status_label": "First appears"
+        },
+        {
+          "filing_id": "BA-10K-2024",
+          "form": "10-K",
+          "fiscal_year": 2023,
+          "section": "Note 1 Summary of Significant Accounting Policies",
+          "para_id": "P0956",
+          "quote": "we now operate in three reportable segments: Commercial Airplanes (BCA), Defense, Space & Security (BDS), and Global Services (BGS).",
+          "status_label": "Revised"
+        }
+      ],
+      "factual_summary": "Segment reporting changed from four reportable segments, including BCC, to three reportable segments."
+    },
+    {
+      "id": "F09",
+      "category": "metric_definition_change",
+      "severity": "medium",
+      "title": "Individual performance multiplier cap lowered",
+      "topic": "annual incentive individual performance score",
+      "explanation": "The 2022 proxy shows an individual performance score range of 0% to 200%; the 2024 proxy states that the upper limit was lowered from 200% to 120% beginning with 2023 payout decisions.",
+      "evidence": [
+        {
+          "filing_id": "BA-DEF14A-2022",
+          "form": "DEF 14A",
+          "fiscal_year": 2021,
+          "section": "Compensation Discussion and Analysis",
+          "para_id": "P0903",
+          "quote": "Individual performance score range | 0% to 200%",
+          "status_label": "First appears"
+        },
+        {
+          "filing_id": "BA-DEF14A-2024",
+          "form": "DEF 14A",
+          "fiscal_year": 2023,
+          "section": "Compensation Discussion and Analysis",
+          "para_id": "P0758",
+          "quote": "lowered the upper limit on NEO individual performance scores from 200% to 120%",
+          "status_label": "Revised"
+        }
+      ],
+      "factual_summary": "The maximum individual performance multiplier for NEO annual incentives moved from 200% to 120%."
+    },
+    {
+      "id": "F10",
+      "category": "filing_proxy_comparison",
+      "severity": "low",
+      "title": "Annual incentive score disclosed in proxy",
+      "topic": "2025 annual incentive outcome",
+      "explanation": "The 2025 10-K describes annual incentive compensation generally as based on company and individual performance; the 2026 proxy states that the One Company Score for the 2025 annual incentive plan was 131%.",
+      "evidence": [
+        {
+          "filing_id": "BA-10K-2026",
+          "form": "10-K",
+          "fiscal_year": 2025,
+          "section": "Summary Compensation Table footnotes",
+          "para_id": "P1007",
+          "quote": "Amounts reflect annual incentive compensation, which is based on company and individual performance",
+          "status_label": "First appears"
+        },
+        {
+          "filing_id": "BA-DEF14A-2026",
+          "form": "DEF 14A",
+          "fiscal_year": 2025,
+          "section": "Compensation Discussion and Analysis",
+          "para_id": "P0878",
+          "quote": "The financial and operational performance described above resulted in a One Company Score of 131% for our 2025 annual incentive plan.",
+          "status_label": "Proxy metric"
+        }
+      ],
+      "factual_summary": "The 10-K gives the general basis for annual incentives, while the proxy provides the specific 131% One Company Score for 2025."
+    }
+  ]
+}
